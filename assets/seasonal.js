@@ -170,6 +170,15 @@
       else if (onIndex && hero) hero.parentNode.insertBefore(box, hero.nextSibling);
     }
 
+    // Homepage FAQ: say up front that December is free (gone again on Jan 1).
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      var h = item.querySelector('h3'), p = item.querySelector('p');
+      if (h && p && /^Is Pause free\?/.test(h.textContent.trim())) {
+        p.innerHTML = '<strong>Right now, yes, even Premium.</strong> Every Premium feature is free through December 31, with no trial and no card. ' +
+          'After December, ' + p.innerHTML.replace(/^Yes\.\s*/, '');
+      }
+    });
+
     // The closing box of each post (the free-December post has its own).
     if (path.indexOf(POST) !== 0) document.querySelectorAll('.cta-box').forEach(function (b) {
       var h = b.querySelector('h3'), p = b.querySelector('p');
