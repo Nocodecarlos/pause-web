@@ -464,32 +464,44 @@ html.season-christmas body.flipped .navcta{
   box-shadow:0 6px 16px rgba(138,31,46,.22);
 }
 
-/* Closing section sits on Carlos's snow hills (the app's hills image, mirrored
-   so two copies meet seamlessly across any width); the footer fades from snow
-   into the app's midnight navy. */
-html.season-christmas .end{overflow:hidden;justify-content:flex-start;padding-top:18vh}
-html.season-christmas .end > *{position:relative;z-index:2}
-html.season-christmas .end::before,
-html.season-christmas .end::after{
-  content:"";position:absolute;bottom:0;width:50%;aspect-ratio:1179/570;z-index:1;
-  background:url(seasonal/christmas/hills.png) center bottom/100% 100% no-repeat;pointer-events:none;
+/* Closing section + footer from the Figma "Try Pause + footer" frame: layered
+   clay snow waves running from cream through white and ice blue into midnight
+   navy, carved "Try Pause." heading, velvet button. The art is the whole
+   section background; the footer below is the same navy so there is no seam. */
+html.season-christmas .end{
+  min-height:0;aspect-ratio:1440/1012;padding:4.9vw 20px 0;justify-content:flex-start;
+  background:url(seasonal/christmas/footer-hills.png) center bottom/100% 100% no-repeat;
 }
-html.season-christmas .end::before{left:0}
-html.season-christmas .end::after{right:0;transform:scaleX(-1)}
-html.season-christmas .site-footer{
-  background:linear-gradient(180deg,#F5F7FB 0,#DCE4F0 24px,#6A7DA3 70px,#1B2A47 120px,#0C1424 100%);
-  padding-top:120px;
+html.season-christmas .end h2{
+  color:#3A2620;margin-bottom:2.2vw;
+  text-shadow:0 2px 0 rgba(255,255,255,.95),0 -1.5px 1px rgba(40,20,14,.38);
 }
+html.season-christmas .end-under{display:none}
+html.season-christmas .site-footer{background:#1A253A;padding-top:0}
 html.season-christmas .site-footer .footnote,
 html.season-christmas .site-footer .footer-copy{color:rgba(246,235,214,.62)}
 html.season-christmas .site-footer .footer-mark{color:#F6EBD6}
 html.season-christmas .site-footer .footer-links a{color:rgba(246,235,214,.75)}
 html.season-christmas .site-footer .footer-inner{border-top-color:rgba(246,235,214,.18)}
+@media (max-width:700px){
+  html.season-christmas .end{
+    aspect-ratio:auto;min-height:560px;padding-top:70px;background-size:auto 520px;
+  }
+  html.season-christmas .end h2{margin-bottom:28px}
+}
 /* Pages without the homepage's hills: a plain navy footer. */
-html.season-christmas body:not(:has(.page)) footer{background:#16223A;color:#F6EBD6}
+html.season-christmas body:not(:has(.page)) footer{background:#1A253A;color:#F6EBD6}
 html.season-christmas body:not(:has(.page)) footer .footer-mark{color:#F6EBD6}
 html.season-christmas body:not(:has(.page)) footer a{color:rgba(246,235,214,.75)}
 html.season-christmas body:not(:has(.page)) footer .footer-copy{color:rgba(246,235,214,.6)}
+
+/* Puzzle gallery: smaller thumbnails (the art is 432 px, so ~190 px tiles stay
+   sharp on retina screens): five across, two on phones. */
+html.season-christmas .puzzle-grid{grid-template-columns:repeat(5,1fr);gap:22px;max-width:1000px}
+html.season-christmas .puzzle-tile img{border-radius:20px;height:auto}
+@media (max-width:700px){
+  html.season-christmas .puzzle-grid{grid-template-columns:repeat(2,1fr);gap:14px;max-width:460px}
+}
 
 /* Blog index cards and article links. */
 html.season-christmas article a,
@@ -500,7 +512,7 @@ html.season-christmas .blog-card{background:#FFFCF6;border-color:#E8D8BC}
    Added by /assets/seasonal.js while the theme is on: a card at the top of every
    blog post and the blog index, a note under the homepage button, and the
    "Free all December" header button above. They vanish on Jan 1 with the theme. */
-.promo-callout,.promo-note{display:none}
+.promo-callout,.promo-note,.promo-bar{display:none}
 html.season-christmas .promo-callout{
   display:flex;align-items:center;gap:18px;max-width:680px;margin:0 auto 34px;
   padding:18px 22px;border-radius:22px;text-align:left;
@@ -518,8 +530,35 @@ html.season-christmas .promo-callout.in-index{margin:34px auto 0}
 @media (max-width:640px){
   html.season-christmas .promo-callout{flex-direction:column;align-items:flex-start;gap:14px;margin-left:20px;margin-right:20px}
   html.season-christmas .promo-callout .promo-btn{align-self:stretch;text-align:center}
+  html.season-christmas .promo-callout.in-index{margin-left:20px;margin-right:20px}
 }
 html.season-christmas .cta-row{flex-wrap:wrap}
 html.season-christmas .promo-note{
   display:block;flex:0 0 100%;margin:14px 0 0;font-size:14px;font-weight:500;color:#8A1F2E;
+}
+
+/* Top bar: "Pause Premium is free all December", with the app's mistletoe
+   garland hanging from both ends. Static, so it scrolls away; seasonal.js
+   keeps the fixed nav just under it until you scroll. */
+html.season-christmas .promo-bar{
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:60;
+  height:46px;padding:0 120px;overflow:hidden;text-align:center;
+  background:linear-gradient(180deg,#FFFCF6,#F6EBD6);border-bottom:1px solid #E8D8BC;
+  font-size:14px;color:#3A2620;
+}
+html.season-christmas .promo-bar::before,
+html.season-christmas .promo-bar::after{
+  content:"";position:absolute;top:0;width:200px;height:44px;pointer-events:none;
+  background:url(seasonal/christmas/garland-end.png) left top/200px 44px no-repeat;
+}
+html.season-christmas .promo-bar::before{left:0}
+html.season-christmas .promo-bar::after{right:0;transform:scaleX(-1)}
+html.season-christmas .promo-bar a{color:inherit;text-decoration:none}
+html.season-christmas .promo-bar strong{font-family:'DM Serif Display',serif;font-weight:400;font-size:17px;color:#3A2620}
+html.season-christmas .promo-bar .go{margin-left:12px;font-weight:500;color:#8A1F2E;border-bottom:1.5px solid rgba(138,31,46,.35)}
+@media (max-width:700px){
+  html.season-christmas .promo-bar{padding:0 58px;height:40px;white-space:nowrap}
+  html.season-christmas .promo-bar strong{font-size:15px}
+  html.season-christmas .promo-bar::before,html.season-christmas .promo-bar::after{width:70px;background-size:70px 15px;height:15px;top:0}
+  html.season-christmas .promo-bar .more,html.season-christmas .promo-bar .go{display:none}
 }

@@ -42,10 +42,10 @@
       font: 'DM+Serif+Display',
       label: 'Christmas themed',
       ext: 'png',
-      feature: '<img src="{dir}gratitude.png" alt="Gratitude puzzle" width="432" height="432">' +
-        '<div><span class="chip">New · Premium</span><h3>Gratitude</h3>' +
-        '<p>Instead of a puzzle, list three things you’re grateful for. They come back on your Pause screen, right when you reach for an app.</p>' +
-        '<p class="note">Your answers are kept private on this phone.</p></div>'
+      feature: '<img src="{dir}santas-traffic.png" alt="Santa’s Traffic puzzle" width="432" height="432">' +
+        '<div><span class="chip">New · Premium</span><h3>Santa’s Traffic</h3>' +
+        '<p>Slide the cars along their lanes to clear Santa’s road to the exit. Three boards in a row, and no way to get stuck.</p>' +
+        '<p class="note">Here for the holidays.</p></div>'
     }
   };
   var cfg = SEASONS[season];
@@ -127,6 +127,21 @@
         try { window.posthog && posthog.capture('app_store_link_clicked', { link_location: where }); } catch (e) {}
       });
     }
+
+    // Top bar, with the fixed nav kept just under it until the page scrolls.
+    var bar = document.createElement('div');
+    bar.className = 'promo-bar';
+    bar.innerHTML = '<a href="' + STORE + '"><strong>Pause Premium is free all December</strong>' +
+      '<span class="more"> · every puzzle, no trial, no card</span><span class="go">Get Pause</span></a>';
+    track(bar.querySelector('a'), 'free-december-bar');
+    document.body.insertBefore(bar, document.body.firstChild);
+    var navEl = document.querySelector('nav');
+    function placeNav() {
+      if (navEl) navEl.style.top = Math.max(0, bar.offsetHeight - (window.pageYOffset || 0)) + 'px';
+    }
+    placeNav();
+    window.addEventListener('scroll', placeNav, { passive: true });
+    window.addEventListener('resize', placeNav);
 
     var cta = document.querySelector('nav .navcta');
     if (cta) { cta.textContent = 'Free all December'; cta.setAttribute('aria-label', 'Get Pause. Premium is free all December'); }
