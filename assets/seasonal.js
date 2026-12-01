@@ -177,7 +177,57 @@
       if (p) p.textContent = 'Every puzzle, unlimited paused apps and schedules, free through December 31. No trial, no card, nothing to cancel. iPhone only.';
     });
   }
-  function start() { decorate(); promo(); }
+
+  // Very subtle snowfall on the homepage: a few dozen soft flakes drifting
+  // slowly on a canvas behind the nav. Skipped for reduced-motion visitors and
+  // paused while the tab is hidden.
+  function snow() {
+    if (season !== 'christmas' || !document.querySelector('.page')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.createElement('canvas');
+    cv.className = 'season-snow';
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, Math.max(28, W / 22)));
+      while (flakes.length < n) flakes.push(make(true));
+      flakes.length = n;
+    }
+    function make(anywhere) {
+      return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8,
+               r: 0.8 + Math.random() * 2.2, v: 0.15 + Math.random() * 0.45,
+               a: 0.25 + Math.random() * 0.4, ph: Math.random() * 6.28, sw: 0.2 + Math.random() * 0.5 };
+    }
+    var last = 0, running = true;
+    function frame(t) {
+      if (!running) return;
+      var dt = Math.min(48, t - last || 16); last = t;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v * dt * 0.06 * 10 / 10 * 1.0;
+        f.x += Math.sin(t / 2600 + f.ph) * f.sw * dt * 0.02;
+        if (f.y > H + 8) flakes[i] = f = make(false);
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (running) { last = 0; requestAnimationFrame(frame); }
+    });
+    window.addEventListener('resize', size);
+    size();
+    requestAnimationFrame(frame);
+  }
+  function start() { decorate(); promo(); snow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
