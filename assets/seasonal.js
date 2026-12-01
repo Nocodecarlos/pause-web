@@ -180,7 +180,9 @@
     });
 
     // The closing box of each post (the free-December post has its own).
+    // Only App Store boxes: others (e.g. "Follow on Instagram") keep their copy.
     if (path.indexOf(POST) !== 0) document.querySelectorAll('.cta-box').forEach(function (b) {
+      if (!b.querySelector('a[href*="apps.apple.com"]')) return;
       var h = b.querySelector('h3'), p = b.querySelector('p');
       if (h) h.textContent = 'Premium is free all December';
       if (p) p.textContent = 'Every puzzle, unlimited paused apps and schedules, free through December 31. No trial, no card, nothing to cancel. iPhone only.';
