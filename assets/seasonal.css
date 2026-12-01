@@ -477,8 +477,8 @@ html.season-christmas .end::after{
 html.season-christmas .end::before{left:0}
 html.season-christmas .end::after{right:0;transform:scaleX(-1)}
 html.season-christmas .site-footer{
-  background:linear-gradient(180deg,#FFFCF6 0,#E6ECF5 50px,#16223A 170px,#0C1424 100%);
-  padding-top:150px;
+  background:linear-gradient(180deg,#F5F7FB 0,#DCE4F0 24px,#6A7DA3 70px,#1B2A47 120px,#0C1424 100%);
+  padding-top:120px;
 }
 html.season-christmas .site-footer .footnote,
 html.season-christmas .site-footer .footer-copy{color:rgba(246,235,214,.62)}
@@ -519,6 +519,7 @@ html.season-christmas .promo-callout.in-index{margin:34px auto 0}
   html.season-christmas .promo-callout{flex-direction:column;align-items:flex-start;gap:14px;margin-left:20px;margin-right:20px}
   html.season-christmas .promo-callout .promo-btn{align-self:stretch;text-align:center}
 }
+html.season-christmas .cta-row{flex-wrap:wrap}
 html.season-christmas .promo-note{
-  display:block;margin-top:14px;font-size:14px;font-weight:500;color:#8A1F2E;
+  display:block;flex:0 0 100%;margin:14px 0 0;font-size:14px;font-weight:500;color:#8A1F2E;
 }

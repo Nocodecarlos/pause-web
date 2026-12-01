@@ -155,8 +155,8 @@
       else if (onIndex && hero) hero.parentNode.insertBefore(box, hero.nextSibling);
     }
 
-    // The closing box of each post.
-    document.querySelectorAll('.cta-box').forEach(function (b) {
+    // The closing box of each post (the free-December post has its own).
+    if (path.indexOf(POST) !== 0) document.querySelectorAll('.cta-box').forEach(function (b) {
       var h = b.querySelector('h3'), p = b.querySelector('p');
       if (h) h.textContent = 'Premium is free all December';
       if (p) p.textContent = 'Every puzzle, unlimited paused apps and schedules, free through December 31. No trial, no card, nothing to cancel. iPhone only.';
