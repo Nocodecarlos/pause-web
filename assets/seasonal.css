@@ -563,23 +563,21 @@ html.season-christmas .post-card .date,
 html.season-christmas .item .tag{color:#A9B4CB}
 html.season-christmas .post-card .read-more{color:#D8B26A}
 
-/* Top bar: "Pause Premium is free all December" on the same brushed-gold clay
-   as the app's countdown pill (#F2D48F → #DDAE52 → #BE8F33 → #9A7329, pale at
-   the top right, deep amber bottom left), with the clay lighting. Static, so it
-   scrolls away; seasonal.js keeps the fixed nav just under it until you scroll. */
+/* Top bar: a navy band holding one gold countdown pill (Figma 1977:1569),
+   "Pause Premium is free all December · Get Pause". Static, so it scrolls
+   away; seasonal.js keeps the fixed nav just under it until you scroll. */
 html.season-christmas .promo-bar{
   display:flex;align-items:center;justify-content:center;position:relative;z-index:60;
-  height:46px;padding:0 24px;overflow:hidden;text-align:center;
-  background:linear-gradient(to bottom left,#F2D48F 0%,#DDAE52 35%,#BE8F33 70%,#9A7329 100%);
-  box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(107,66,6,.35),0 6px 16px rgba(0,0,0,.35);
-  font-size:14px;color:#4A2E08;text-shadow:0 1px 0 rgba(255,236,190,.55);
+  height:54px;padding:0 16px;text-align:center;
+  background:#0B1628;border-bottom:1px solid rgba(246,235,214,.08);font-size:14px;
 }
-html.season-christmas .promo-bar a{color:inherit;text-decoration:none}
-html.season-christmas .promo-bar strong{font-family:'DM Serif Display',serif;font-weight:400;font-size:17px;color:#3F2606}
-html.season-christmas .promo-bar .go{margin-left:12px;font-weight:600;color:#3F2606;border-bottom:1.5px solid rgba(63,38,6,.45)}
+html.season-christmas .promo-bar a{display:inline-flex;align-items:center;gap:10px;padding:8px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+html.season-christmas .promo-bar strong{font-family:'DM Serif Display',serif;font-weight:400;font-size:16px;letter-spacing:.1px}
+html.season-christmas .promo-bar .go{font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.6)}
 @media (max-width:700px){
-  html.season-christmas .promo-bar{padding:0 16px;height:40px;white-space:nowrap}
-  html.season-christmas .promo-bar strong{font-size:15px}
+  html.season-christmas .promo-bar{height:48px}
+  html.season-christmas .promo-bar a{padding:7px 16px}
+  html.season-christmas .promo-bar strong{font-size:14.5px}
   html.season-christmas .promo-bar .more,html.season-christmas .promo-bar .go{display:none}
 }
 
@@ -617,28 +615,42 @@ html.season-christmas .footer-links a{color:rgba(246,235,214,.75)}
 html.season-christmas .footer-copy{color:rgba(246,235,214,.55)}
 
 
-/* ─────────────── Clay buttons (the app's hand-pressed look) ───────────────
-   seasonal.js adds .clay-btn and sets --clay-clip, a wobbly outline sized to
-   each button. The slab (::before) has the Midnight gold fill with a lit top-left
-   lip and a shaded bottom-right wall; sand grain (::after) is the app's duotone
-   noise; the two-step drop shadow is a filter so it follows the irregular
-   edge. Recipe values come from the app's ClayRecipe.gold / .button. */
+/* ─────────────── Clay buttons: the app's gold countdown pill ───────────────
+   Figma 1977:1569. seasonal.js adds .clay-btn and sets --clay-clip, a lumpy
+   outline sized to each button (one end a little fuller, edges pressed in).
+   The slab (::before) is brushed gold metal with a bright yellow rim, a lit
+   top-left lip and a shaded bottom-right wall; a little sand grain (::after);
+   white text with an amber shadow; a warm glow plus a drop shadow (as a
+   filter, so it follows the irregular edge). */
 html.season-christmas .clay-btn{
   position:relative;isolation:isolate;
   background:none !important;border-color:transparent !important;box-shadow:none !important;
-  filter:drop-shadow(0 4px 3px rgba(0,0,0,.4)) drop-shadow(0 1px .6px rgba(107,66,6,.5));
+  color:#fff !important;font-weight:600;text-shadow:0 1px 1px rgba(107,66,6,.65),0 0 6px rgba(107,66,6,.25);
+  filter:drop-shadow(0 0 5px rgba(255,190,40,.28)) drop-shadow(0 4px 3px rgba(0,0,0,.45));
   transition:transform .2s ease,filter .2s ease;
 }
-html.season-christmas .clay-btn:hover{transform:translateY(-1px)}
+html.season-christmas .clay-btn:hover{transform:translateY(-1px);filter:drop-shadow(0 0 8px rgba(255,190,40,.4)) drop-shadow(0 5px 4px rgba(0,0,0,.45))}
 html.season-christmas .clay-btn::before,
 html.season-christmas .clay-btn::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   border-radius:inherit;clip-path:var(--clay-clip,none);
 }
 html.season-christmas .clay-btn::before{
-  background:linear-gradient(180deg,#E6C47F 0%,#D8B26A 48%,#C69B4B 100%);
-  box-shadow:inset 1.5px 2.5px 1.5px rgba(255,246,216,.8),inset -1.5px -3px 3px rgba(122,74,6,.5);
+  background:
+    radial-gradient(90% 120% at 22% -10%,rgba(255,244,190,.55),rgba(255,244,190,0) 55%),
+    linear-gradient(103deg,#C88F0E 0%,#E0A923 16%,#F4C94A 31%,#DDA620 44%,#B97F0C 60%,#D9A21E 76%,#F0C142 88%,#C48A10 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,214,80,.9),
+    inset 2px 3px 2.5px rgba(255,246,206,.65),
+    inset -2px -3.5px 4px rgba(110,62,0,.55);
 }
 html.season-christmas .clay-btn::after{
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='d' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .48  0 0 0 0 .29  0 0 0 0 .02  2.6 0 0 0 -1.15'/></filter><filter id='l' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .85  -2.6 0 0 0 1.55'/></filter><rect width='180' height='180' filter='url(%23d)'/><rect width='180' height='180' filter='url(%23l)' opacity='.8'/></svg>");background-size:180px 180px;opacity:.75;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='d' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .48  0 0 0 0 .29  0 0 0 0 .02  2.6 0 0 0 -1.15'/></filter><filter id='l' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .85  -2.6 0 0 0 1.55'/></filter><rect width='180' height='180' filter='url(%23d)'/><rect width='180' height='180' filter='url(%23l)' opacity='.8'/></svg>");background-size:180px 180px;opacity:.22;
 }
+/* White label on every gold button (beats the per-button colours above). */
+html.season-christmas .navcta.clay-btn,
+html.season-christmas .appstore.clay-btn,
+html.season-christmas .promo-callout .promo-btn.clay-btn,
+html.season-christmas .cta-box a.clay-btn,
+html.season-christmas .shield-btn.clay-btn,
+html.season-christmas .promo-bar a.clay-btn{color:#fff !important}

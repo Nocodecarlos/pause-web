@@ -261,16 +261,16 @@
     function clipFor(w, h, r) {
       r = Math.max(1, Math.min(r, w / 2, h / 2));
       var P = outline(w, h, r), n = P.length, per = 2 * (w + h);
-      var amp = Math.min(2.2, 0.7 + Math.min(w, h) * 0.012);
+      var amp = Math.min(3.2, 1 + Math.min(w, h) * 0.035);
       var rand = rng(Math.round(w) * 73856093 ^ Math.round(h) * 19349663);
-      var k1 = Math.max(2, Math.round(per / 110)), k2 = Math.max(3, Math.round(per / 43));
-      var p1 = rand() * 6.2832, p2 = rand() * 6.2832, cx = w / 2, cy = h / 2, Q = [];
+      var k1 = Math.max(2, Math.round(per / 150)), k2 = Math.max(3, Math.round(per / 60));
+      var p1 = rand() * 6.2832, p2 = rand() * 6.2832, p3 = rand() * 6.2832, cx = w / 2, cy = h / 2, Q = [];
       for (var i = 0; i < n; i++) {
         var pr = P[(i - 1 + n) % n], nx = P[(i + 1) % n], p = P[i];
         var tx = nx[1] - pr[1], ty = -(nx[0] - pr[0]), len = Math.hypot(tx, ty) || 1;
         tx /= len; ty /= len;
         if (tx * (p[0] - cx) + ty * (p[1] - cy) < 0) { tx = -tx; ty = -ty; }
-        var t = i / n * 6.2832, d = amp * (0.65 * Math.sin(k1 * t + p1) + 0.35 * Math.sin(k2 * t + p2) - 0.35);
+        var t = i / n * 6.2832, wv = 0.45 * Math.sin(t + p3) + 0.35 * Math.sin(k1 * t + p1) + 0.2 * Math.sin(k2 * t + p2), d = amp * (wv - 1) / 2;
         Q.push([p[0] + tx * d, p[1] + ty * d]);
       }
       function f(a) { return (Math.round(a[0] * 10) / 10) + ' ' + (Math.round(a[1] * 10) / 10); }
@@ -289,7 +289,7 @@
       el.style.setProperty('--clay-clip', 'path("' + clipFor(w, h, r) + '")');
     }
     var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { update(e.target); }); }) : null;
-    document.querySelectorAll('.navcta, .appstore, .promo-btn, .cta-box a, .shield-btn').forEach(function (el) {
+    document.querySelectorAll('.navcta, .appstore, .promo-btn, .cta-box a, .shield-btn, .promo-bar a').forEach(function (el) {
       el.classList.add('clay-btn');
       update(el);
       if (ro) ro.observe(el);
