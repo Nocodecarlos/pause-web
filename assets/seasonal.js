@@ -118,7 +118,7 @@
   function promo() {
     if (season !== 'christmas') return;
     if (!forced && new Date().getFullYear() !== 2026) return;
-    var STORE = 'https://apps.apple.com/us/app/pause-mindful-scrolling/id6781665628';
+    var STORE = 'https://apps.apple.com/app/apple-store/id6781665628?pt=127331025&ct=free-december&mt=8';
     var POST = '/blog/pause-premium-free-december.html';
     var path = location.pathname;
 
