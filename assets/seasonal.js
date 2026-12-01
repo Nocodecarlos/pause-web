@@ -227,7 +227,75 @@
     size();
     requestAnimationFrame(frame);
   }
-  function start() { decorate(); promo(); snow(); }
+
+  // Clay buttons: the app's hand-pressed look. Each button's outline is its own
+  // rounded rectangle pushed gently in and out (the same seeded wobble as the
+  // app's ClayShape, smoothed with Catmull-Rom), set as a clip-path variable
+  // that the CSS slab and its sand grain use. Redone when the size changes.
+  function clay() {
+    if (season !== 'christmas' || !window.CSS || !CSS.supports('clip-path', 'path("M0 0")')) return;
+    function rng(seed) {
+      var a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function outline(w, h, r) {
+      var step = 3, P = [];
+      function line(x0, y0, x1, y1) {
+        var L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / step));
+        for (var i = 0; i < n; i++) P.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]);
+      }
+      function arc(cx, cy, a0, a1) {
+        var n = Math.max(2, Math.round(Math.abs(a1 - a0) * r / step));
+        for (var i = 0; i < n; i++) { var a = a0 + (a1 - a0) * i / n; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+      }
+      var H = Math.PI / 2;
+      line(r, 0, w - r, 0); arc(w - r, r, -H, 0); line(w, r, w, h - r); arc(w - r, h - r, 0, H);
+      line(w - r, h, r, h); arc(r, h - r, H, 2 * H); line(0, h - r, 0, r); arc(r, r, 2 * H, 3 * H);
+      return P;
+    }
+    function clipFor(w, h, r) {
+      r = Math.max(1, Math.min(r, w / 2, h / 2));
+      var P = outline(w, h, r), n = P.length, per = 2 * (w + h);
+      var amp = Math.min(2.2, 0.7 + Math.min(w, h) * 0.012);
+      var rand = rng(Math.round(w) * 73856093 ^ Math.round(h) * 19349663);
+      var k1 = Math.max(2, Math.round(per / 110)), k2 = Math.max(3, Math.round(per / 43));
+      var p1 = rand() * 6.2832, p2 = rand() * 6.2832, cx = w / 2, cy = h / 2, Q = [];
+      for (var i = 0; i < n; i++) {
+        var pr = P[(i - 1 + n) % n], nx = P[(i + 1) % n], p = P[i];
+        var tx = nx[1] - pr[1], ty = -(nx[0] - pr[0]), len = Math.hypot(tx, ty) || 1;
+        tx /= len; ty /= len;
+        if (tx * (p[0] - cx) + ty * (p[1] - cy) < 0) { tx = -tx; ty = -ty; }
+        var t = i / n * 6.2832, d = amp * (0.65 * Math.sin(k1 * t + p1) + 0.35 * Math.sin(k2 * t + p2) - 0.35);
+        Q.push([p[0] + tx * d, p[1] + ty * d]);
+      }
+      function f(a) { return (Math.round(a[0] * 10) / 10) + ' ' + (Math.round(a[1] * 10) / 10); }
+      var s = 'M' + f(Q[0]);
+      for (var j = 0; j < n; j++) {
+        var a0 = Q[(j - 1 + n) % n], a1 = Q[j], a2 = Q[(j + 1) % n], a3 = Q[(j + 2) % n];
+        s += 'C' + f([a1[0] + (a2[0] - a0[0]) / 6, a1[1] + (a2[1] - a0[1]) / 6]) + ' ' +
+                   f([a2[0] - (a3[0] - a1[0]) / 6, a2[1] - (a3[1] - a1[1]) / 6]) + ' ' + f(a2);
+      }
+      return s + 'Z';
+    }
+    function update(el) {
+      var w = el.offsetWidth, h = el.offsetHeight;
+      if (w < 8 || h < 8) return;
+      var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
+      el.style.setProperty('--clay-clip', 'path("' + clipFor(w, h, r) + '")');
+    }
+    var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { update(e.target); }); }) : null;
+    document.querySelectorAll('.navcta, .appstore, .promo-btn, .cta-box a, .shield-btn').forEach(function (el) {
+      el.classList.add('clay-btn');
+      update(el);
+      if (ro) ro.observe(el);
+    });
+  }
+  function start() { decorate(); promo(); clay(); snow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
