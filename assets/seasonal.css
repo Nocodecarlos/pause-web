@@ -774,8 +774,9 @@ html.season-pause2 .navcta,
 html.season-pause2 body.flipped .navcta,
 html.season-pause2 .cta-box a,
 html.season-pause2 .shield-btn{
-  background:linear-gradient(180deg,#3A74E3,#2A66D9 55%,#245BC7);border-color:transparent;color:#fff;opacity:1;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.16),0 8px 20px rgba(42,102,217,.28);
+  background:linear-gradient(180deg,#3A74E3,#2A66D9 60%,#2861D2) border-box;border-color:transparent;color:#fff;opacity:1;
+  /* Soft pressed lower edge: a blurred inner shade instead of a hard line. */
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -4px 8px rgba(10,30,90,.14),0 8px 20px rgba(42,102,217,.26);
   backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 html.season-pause2 .appstore:hover,
