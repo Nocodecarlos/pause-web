@@ -352,7 +352,38 @@
       if (ro) ro.observe(el);
     });
   }
-  function start() { decorate(); promo(); clay(); snow(); }
+  // 2.0 carved titles: the app's CarvedTitle (a dark wall inside the top of
+  // each letter, a faint lit floor, a lit lip below the cut and a soft ridge
+  // above it), as SVG filters the CSS applies to the big headings. Values are
+  // the app's at about 54 px (k = 2); one set for light, one for Midnight.
+  function carve() {
+    if (season !== 'pause2') return;
+    function filter(id, wall, wallA, floor, floorA, lip, lipA, ridge, ridgeA) {
+      return '<filter id="' + id + '" x="-4%" y="-20%" width="108%" height="140%" color-interpolation-filters="sRGB">' +
+        '<feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>' +
+        '<feOffset in="inv" dy="4" result="a1"/><feGaussianBlur in="a1" stdDeviation="1.5" result="a2"/>' +
+        '<feComposite in="a2" in2="SourceAlpha" operator="in" result="a3"/>' +
+        '<feFlood flood-color="' + wall + '" flood-opacity="' + wallA + '"/><feComposite in2="a3" operator="in" result="wall"/>' +
+        '<feOffset in="inv" dy="-2" result="b1"/><feGaussianBlur in="b1" stdDeviation=".5" result="b2"/>' +
+        '<feComposite in="b2" in2="SourceAlpha" operator="in" result="b3"/>' +
+        '<feFlood flood-color="' + floor + '" flood-opacity="' + floorA + '"/><feComposite in2="b3" operator="in" result="floor"/>' +
+        '<feOffset in="SourceAlpha" dy="2" result="c1"/>' +
+        '<feFlood flood-color="' + lip + '" flood-opacity="' + lipA + '"/><feComposite in2="c1" operator="in" result="lip"/>' +
+        '<feOffset in="SourceAlpha" dy="-2" result="d1"/><feGaussianBlur in="d1" stdDeviation="1" result="d2"/>' +
+        '<feFlood flood-color="' + ridge + '" flood-opacity="' + ridgeA + '"/><feComposite in2="d2" operator="in" result="ridge"/>' +
+        '<feMerge><feMergeNode in="ridge"/><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/><feMergeNode in="floor"/></feMerge>' +
+        '</filter>';
+    }
+    var box = document.createElement('div');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    box.innerHTML = '<svg width="0" height="0"><defs>' +
+      filter('p2-carve-light', '#1A0C04', '.8', '#FFF4E2', '.4', '#FFFFFF', '1', '#7A5A36', '.25') +
+      filter('p2-carve-dark', '#787272', '.55', '#FFFFFF', '.25', '#FFFFFF', '.18', '#000000', '.35') +
+      '</defs></svg>';
+    document.body.appendChild(box);
+  }
+  function start() { decorate(); promo(); clay(); snow(); carve(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

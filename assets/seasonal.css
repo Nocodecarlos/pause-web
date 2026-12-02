@@ -711,7 +711,25 @@ html.season-pause2 .post-card h2,
 html.season-pause2 .cta-box h3,
 html.season-pause2 .season-feature h3,
 html.season-pause2 article blockquote{
-  font-family:'Source Serif 4','Young Serif',serif;font-weight:600;letter-spacing:-.01em;
+  font-family:'Source Serif 4','Young Serif',serif;font-weight:600;letter-spacing:-.025em;
+}
+/* Big headings look carved into the sand, like the app's titles (filters are
+   added by seasonal.js; Midnight uses its own softer set). */
+html.season-pause2 h1,
+html.season-pause2 .chapter h2,
+html.season-pause2 .beat h2,
+html.season-pause2 .testi-head h2,
+html.season-pause2 .faq-head h2,
+html.season-pause2 .end h2,
+html.season-pause2 .season-feature h3{filter:url(#p2-carve-light)}
+@media (prefers-color-scheme:dark){
+  html.season-pause2 h1,
+  html.season-pause2 .chapter h2,
+  html.season-pause2 .beat h2,
+  html.season-pause2 .testi-head h2,
+  html.season-pause2 .faq-head h2,
+  html.season-pause2 .end h2,
+  html.season-pause2 .season-feature h3{filter:url(#p2-carve-dark)}
 }
 
 /* Nav: ink on frosted sand (Midnight in dark); the button is Pause blue. */
