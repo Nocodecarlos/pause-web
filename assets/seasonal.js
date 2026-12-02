@@ -69,6 +69,22 @@
         '<p class="note">Puzzle number 13.</p></div>'
     }
   };
+  // Site icon (browser tab, home-screen bookmark): the app's icon for the
+  // season, light or dark to match the visitor. The static /favicon.png and
+  // /apple-touch-icon.png are for crawlers and are swapped on Jan 1.
+  var ICONS = { christmas: 'christmas', pause2: 'pause2' };
+  (function siteIcon() {
+    var name = ICONS[season];
+    var tab = document.getElementById('site-icon'), touch = document.getElementById('site-touch-icon');
+    if (!name || !tab) return;
+    var base = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, '') : '/assets/') + 'icons/';
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    function apply() { tab.href = base + name + (mq && mq.matches ? '-dark' : '') + '-64.png'; }
+    apply();
+    if (touch) touch.href = base + name + '-180.png';
+    if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+  })();
+
   var cfg = SEASONS[season];
   if (!cfg) return;
 
