@@ -1,10 +1,12 @@
 /* Seasonal theme switch for try-pause.com (see seasonal.css).
    Loaded in <head> so the theme class is set before first paint.
-   October = Halloween, November = Thanksgiving, December = Christmas;
-   ?season=<name> previews one and ?season=none turns it off. */
+   October = Halloween, November = Thanksgiving, December = Christmas, and
+   January to September = Pause 2.0, the app's new everyday look (like the
+   app's SeasonalTheme.forDate). ?season=<name> previews one (pause2 for 2.0)
+   and ?season=none turns it off. */
 (function () {
   var month = new Date().getMonth(); // 0 = January
-  var season = month === 9 ? 'halloween' : month === 10 ? 'thanksgiving' : month === 11 ? 'christmas' : '';
+  var season = month === 9 ? 'halloween' : month === 10 ? 'thanksgiving' : month === 11 ? 'christmas' : 'pause2';
   var forced = false;
   try {
     var q = new URLSearchParams(location.search).get('season');
@@ -46,6 +48,25 @@
         '<div><span class="chip">New · Premium</span><h3>Santa’s Traffic</h3>' +
         '<p>Slide the cars along their lanes to clear Santa’s road to the exit. Three boards in a row, and no way to get stuck.</p>' +
         '<p class="note">Here for the holidays.</p></div>'
+    },
+    // Pause 2.0: sand paper, Source Serif 4 titles, Bricolage Grotesque text,
+    // Pause blue. Follows the visitor's light/dark setting (Midnight in dark),
+    // and the puzzle art swaps with it. All 13 puzzles.
+    pause2: {
+      font: 'Source+Serif+4:opsz,wght@8..60,600&family=Bricolage+Grotesque:opsz,wght@12..96,300..600',
+      dual: true,
+      art: {
+        'Word Jumble': 'word-jumble', 'Word Search': 'word-search',
+        'Five Letters': 'five-letters', 'Memory Match': 'memory-match',
+        'Connect the Dots': 'connect-the-dots', 'Connect the Colors': 'connect-the-colors',
+        'Maze': 'maze', 'Ball Sort': 'ball-sort', 'Sliding Tile': 'sliding-tile',
+        'Sixdoku': 'sixdoku', 'Gratitude': 'gratitude', 'Traffic Jam': 'traffic-jam',
+        'Water the Garden': 'water-the-garden'
+      },
+      feature: '<img data-art="water-the-garden" alt="Water the Garden puzzle" width="600" height="600">' +
+        '<div><span class="chip">New puzzle</span><h3>Water the Garden</h3>' +
+        '<p>Lay the pipes from the valve to every flower bed, then open the valve and watch the garden bloom. Three rounds, easy to hard.</p>' +
+        '<p class="note">Puzzle number 13.</p></div>'
     }
   };
   var cfg = SEASONS[season];
@@ -73,7 +94,7 @@
     }
 
     // Callout beside the hero label.
-    var label = document.querySelector('.chapter .eyebrow');
+    var label = cfg.label && document.querySelector('.chapter .eyebrow');
     if (label) {
       var tag = document.createElement('span');
       tag.className = 'season-tag';
@@ -90,25 +111,50 @@
       feature.innerHTML = cfg.feature.replace('{dir}', dir);
       grid.parentNode.insertBefore(feature, grid);
     }
+    var names = cfg.art || art;
+    var count = Object.keys(names).length;
+    var head = document.querySelector('.puzzles-beat h2');
+    if (head && count === 13) head.textContent = 'Thirteen calming puzzles.';
     var seen = {};
     grid.querySelectorAll('.puzzle-tile').forEach(function (tile) {
       var name = tile.querySelector('figcaption').textContent.trim();
       var img = tile.querySelector('img');
-      if (art[name]) {
-        img.src = dir + art[name] + '.' + ext;
+      if (names[name]) {
+        img.setAttribute('data-art', names[name]);
+        img.src = dir + names[name] + (cfg.dual ? '-light' : '') + '.' + ext;
         img.removeAttribute('srcset');
         seen[name] = true;
       }
     });
-    Object.keys(art).forEach(function (name) {
+    Object.keys(names).forEach(function (name) {
       if (seen[name]) return;
       var fig = document.createElement('figure');
       fig.className = 'puzzle-tile';
       fig.innerHTML = '<img loading="lazy" width="600" height="600" alt="' + name + ' puzzle">' +
         '<figcaption>' + name + '</figcaption>';
-      fig.querySelector('img').src = dir + art[name] + '.' + ext;
+      var img = fig.querySelector('img');
+      img.setAttribute('data-art', names[name]);
+      img.src = dir + names[name] + (cfg.dual ? '-light' : '') + '.' + ext;
       grid.appendChild(fig);
     });
+    if (cfg.dual) dualArt();
+  }
+
+  // 2.0 art comes in a light and a dark version; show the one that matches the
+  // visitor's appearance, and swap if it changes while the page is open.
+  function dualArt() {
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    function apply() {
+      var mode = mq && mq.matches ? 'dark' : 'light';
+      document.querySelectorAll('img[data-art]').forEach(function (img) {
+        img.src = dir + img.getAttribute('data-art') + '-' + mode + '.jpg';
+      });
+    }
+    apply();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', apply);
+      else if (mq.addListener) mq.addListener(apply);
+    }
   }
 
   // "Premium is free all December" callouts (Dec 2026 only, or when previewing

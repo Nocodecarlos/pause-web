@@ -654,3 +654,269 @@ html.season-christmas .promo-callout .promo-btn.clay-btn,
 html.season-christmas .cta-box a.clay-btn,
 html.season-christmas .shield-btn.clay-btn,
 html.season-christmas .promo-bar a.clay-btn{color:#fff !important}
+
+
+/* ───────────────────── Pause 2.0 (January to September) ─────────────────────
+   The app's new everyday look (Figma "Pause 2.0", page 2.0): warm sand paper
+   with a fine grain, a blue glow top-right and a warm one top-left (the
+   Dashboard), Source Serif 4 SemiBold titles, Bricolage Grotesque text, crisp
+   Pause-blue buttons and smooth cream cards. It follows the visitor's
+   appearance: light sand by day, the app's Midnight navy in dark mode. All
+   colours live in the variables below, so light and Midnight share one set
+   of rules. */
+html.season-pause2{
+  --p2-bg:#FFFDFA; --p2-bg2:#F4EEE3;
+  --p2-ink:#2F2723; --p2-ink2:#74675E; --p2-ink3:rgba(47,39,35,.6);
+  --p2-card:#FCF9F4; --p2-card2:#F4EFE6; --p2-well:#EDE7DC; --p2-border:#E6DFD3;
+  --p2-blue:#2A66D9; --p2-link:#2A66D9; --p2-chip:#DCE6FA;
+  --p2-glow-r:#6699FF; --p2-glow-l:#FFCD78; --p2-glow-r-a:.55; --p2-glow-l-a:.42;
+  --p2-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(58,36,24,.09),0 10px 26px rgba(58,36,24,.08);
+  --p2-nav:rgba(255,253,250,.82);
+  --p2-grain-blend:multiply; --p2-grain-a:.35;
+  /* Old variables the base pages use. */
+  --navy:#2F2723; --blue:#2A66D9; --amber:#2A66D9; --cream:#FFFDFA; --ink2:#74675E; --sage:#2A66D9; --forest:#F4EEE3;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  html.season-pause2{
+    --p2-bg:#0F141D; --p2-bg2:#0B0F17;
+    --p2-ink:#F0ECE4; --p2-ink2:#9BA4B4; --p2-ink3:rgba(240,236,228,.6);
+    --p2-card:#1D2432; --p2-card2:#181E2A; --p2-well:#151B26; --p2-border:#262E3D;
+    --p2-link:#82A8F6; --p2-chip:#1E2C4A;
+    --p2-glow-r:#2F6EE8; --p2-glow-l:#C446FF; --p2-glow-r-a:.5; --p2-glow-l-a:.18;
+    --p2-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.35);
+    --p2-nav:rgba(15,20,29,.8);
+    --p2-grain-blend:screen; --p2-grain-a:.18;
+    --navy:#F0ECE4; --amber:#82A8F6; --cream:#0F141D; --ink2:#9BA4B4; --sage:#82A8F6; --forest:#0B0F17;
+  }
+}
+html.season-pause2,
+html.season-pause2 body{background:var(--p2-bg);color:var(--p2-ink)}
+
+/* Type: Bricolage Grotesque for text (the app remaps Poppins to it), Source
+   Serif 4 SemiBold for titles. */
+html.season-pause2 body,
+html.season-pause2 body *{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+html.season-pause2 .statusbar,
+html.season-pause2 .statusbar *{font-family:-apple-system,'SF Pro Text',system-ui,sans-serif}
+html.season-pause2 h1,
+html.season-pause2 h2,
+html.season-pause2 .wordmark,
+html.season-pause2 .footer-mark,
+html.season-pause2 .sc-title,
+html.season-pause2 .pz-title,
+html.season-pause2 .feed-app,
+html.season-pause2 .blog-card h3,
+html.season-pause2 .post-card h2,
+html.season-pause2 .cta-box h3,
+html.season-pause2 .season-feature h3,
+html.season-pause2 article blockquote{
+  font-family:'Source Serif 4','Young Serif',serif;font-weight:600;letter-spacing:-.01em;
+}
+
+/* Nav: ink on frosted sand (Midnight in dark); the button is Pause blue. */
+html.season-pause2 nav,
+html.season-pause2 body.flipped nav,
+html.season-pause2 body.scrolled nav,
+html.season-pause2 body.scrolled.flipped nav{color:var(--p2-ink)}
+html.season-pause2 body.scrolled nav,
+html.season-pause2 body.scrolled.flipped nav,
+html.season-pause2 body:not(:has(.page)) nav{
+  background:var(--p2-nav);border-bottom-color:var(--p2-border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+@media (max-width:900px){
+  html.season-pause2 body nav,
+  html.season-pause2 body.flipped nav{background:var(--p2-nav);border-bottom-color:var(--p2-border)}
+}
+html.season-pause2 .wordmark,
+html.season-pause2 .navlinks a,
+html.season-pause2 .navlinks a:hover{color:var(--p2-ink)}
+
+/* Homepage: sand with the Dashboard's two glows at the top and a fine grain
+   over everything (the app keeps cards smooth, the background grainy). */
+html.season-pause2:has(.page),
+html.season-pause2:has(.page) body{background:var(--p2-bg)}
+html.season-pause2 .page{
+  background:
+    radial-gradient(60vw 60vw at 100% 0,color-mix(in srgb,var(--p2-glow-r) calc(var(--p2-glow-r-a)*100%),transparent),transparent 70%),
+    radial-gradient(60vw 60vw at 0 0,color-mix(in srgb,var(--p2-glow-l) calc(var(--p2-glow-l-a)*100%),transparent),transparent 70%),
+    linear-gradient(180deg,var(--p2-bg) 0%,var(--p2-bg) 60%,var(--p2-bg2) 100%);
+  background-repeat:no-repeat;
+}
+html.season-pause2 .page::before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:200px 200px;mix-blend-mode:var(--p2-grain-blend);opacity:var(--p2-grain-a);
+}
+html.season-pause2 .scribble{display:none}
+
+html.season-pause2 h1,
+html.season-pause2 .chapter h2,
+html.season-pause2 .beat h2,
+html.season-pause2 body.flipped .chapter h2,
+html.season-pause2 body.flipped .beat h2{color:var(--p2-ink)}
+html.season-pause2 .sub,
+html.season-pause2 .chapter p,
+html.season-pause2 .beat p,
+html.season-pause2 body.flipped .chapter p,
+html.season-pause2 body.flipped .beat p{color:var(--p2-ink2)}
+html.season-pause2 .sub .lead{color:var(--p2-ink)}
+html.season-pause2 .eyebrow,
+html.season-pause2 .testi-eyebrow,
+html.season-pause2 .faq-eyebrow{color:var(--p2-link)}
+
+/* Buttons: crisp Pause-blue clay, like the app's primary button: a lit top
+   lip, a pressed lower edge and a soft blue shadow. */
+html.season-pause2 .appstore,
+html.season-pause2 body.flipped .appstore,
+html.season-pause2 .end .appstore,
+html.season-pause2 .navcta,
+html.season-pause2 body.flipped .navcta,
+html.season-pause2 .cta-box a,
+html.season-pause2 .shield-btn{
+  background:linear-gradient(180deg,#3A74E3,#2A66D9 55%,#245BC7);border-color:transparent;color:#fff;opacity:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.16),0 8px 20px rgba(42,102,217,.28);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+html.season-pause2 .appstore:hover,
+html.season-pause2 .navcta:hover,
+html.season-pause2 .cta-box a:hover{filter:brightness(1.06)}
+
+/* Phone mock-ups: the app's 2.0 screens. */
+html.season-pause2 .statusbar{color:var(--p2-ink)}
+html.season-pause2 .screen:has(.scene-feed.on) .statusbar{color:#fff}
+html.season-pause2 .sb-batt{border-color:currentColor;opacity:.8}
+html.season-pause2 .sb-batt::after,
+html.season-pause2 .sb-batt i{background:currentColor}
+html.season-pause2 .scene-shield{background:var(--p2-bg)}
+html.season-pause2 .shield-blur{background:linear-gradient(180deg,var(--p2-bg),var(--p2-bg2));filter:none;opacity:1}
+html.season-pause2 .shield-mark{color:var(--p2-ink)}
+html.season-pause2 .shield-sub{color:var(--p2-ink2)}
+html.season-pause2 .scene-puzzle,
+html.season-pause2 .scene-success{background:linear-gradient(180deg,var(--p2-bg) 0%,var(--p2-bg2) 100%)}
+html.season-pause2 .scene-success::before{background:rgba(47,39,35,.18)}
+html.season-pause2 .pz-round{color:var(--p2-link);background:var(--p2-chip)}
+html.season-pause2 .pz-title{color:var(--p2-ink)}
+html.season-pause2 .pz-sub{color:var(--p2-ink2)}
+html.season-pause2 .jt-slot,
+html.season-pause2 .jt-tile{
+  color:var(--p2-ink);background:var(--p2-card);backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:var(--p2-shadow);
+}
+html.season-pause2 .jt-slot{background:var(--p2-well);box-shadow:inset 0 1px 2px rgba(0,0,0,.1)}
+html.season-pause2 .jt-slot.filled{background:var(--p2-card);box-shadow:var(--p2-shadow)}
+html.season-pause2 .jt-slot.filled::before,
+html.season-pause2 .jt-tile::before{background:transparent}
+html.season-pause2 .jt-tile.used{color:transparent;background:var(--p2-well);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+html.season-pause2 .sc-card{background:var(--p2-card);box-shadow:var(--p2-shadow)}
+html.season-pause2 .sc-title{color:var(--p2-ink)}
+html.season-pause2 .sc-sub{color:var(--p2-ink2)}
+html.season-pause2 .sc-check circle,
+html.season-pause2 .sc-check path{stroke:var(--p2-blue)}
+
+/* Cards: smooth cream (navy in Midnight) on the grainy sand. */
+html.season-pause2 .testi-card,
+html.season-pause2 .blog-card,
+html.season-pause2 .post-card,
+html.season-pause2 .item{
+  background:var(--p2-card);border-color:var(--p2-border);box-shadow:var(--p2-shadow);
+}
+html.season-pause2 .stars{color:#E0A64A}
+html.season-pause2 .blog-card .tag,
+html.season-pause2 .blog-card .meta,
+html.season-pause2 .testi-card figcaption,
+html.season-pause2 .post-card .date,
+html.season-pause2 .item .tag{color:var(--p2-ink2)}
+html.season-pause2 .testi-card blockquote,
+html.season-pause2 .post-card h2,
+html.season-pause2 .item h3{color:var(--p2-ink)}
+html.season-pause2 .post-card p,
+html.season-pause2 .item p{color:var(--p2-ink2)}
+html.season-pause2 .post-card .read-more{color:var(--p2-link)}
+
+/* Water the Garden feature above the puzzle grid (added by seasonal.js). */
+html.season-pause2 .season-feature{
+  display:flex;align-items:center;gap:36px;max-width:1000px;margin:0 auto 40px;
+  padding:24px;border-radius:28px;background:var(--p2-card);box-shadow:var(--p2-shadow);text-align:left;
+}
+html.season-pause2 .season-feature img{width:220px;height:220px;border-radius:20px;flex:0 0 auto}
+html.season-pause2 .season-feature .chip{
+  display:inline-block;padding:5px 12px;border-radius:999px;background:var(--p2-chip);color:var(--p2-link);
+  font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px;
+}
+html.season-pause2 .season-feature h3{font-size:40px;color:var(--p2-ink);margin-bottom:8px}
+html.season-pause2 .season-feature p{font-weight:400;font-size:17px;line-height:1.6;color:var(--p2-ink2);margin:0 0 8px;max-width:none}
+html.season-pause2 .season-feature p.note{font-weight:500;font-size:14px}
+@media (max-width:820px){
+  html.season-pause2 .season-feature{flex-direction:column;align-items:flex-start;gap:18px;margin:0 20px 32px}
+  html.season-pause2 .season-feature img{width:100%;height:auto}
+}
+
+/* Puzzle gallery: 13 tiles, rounded like the app's thumbnails. */
+html.season-pause2 .puzzle-grid{grid-template-columns:repeat(5,1fr);gap:22px;max-width:1000px}
+html.season-pause2 .puzzle-tile img{border-radius:22px;height:auto;box-shadow:var(--p2-shadow)}
+html.season-pause2 .puzzle-tile figcaption{color:var(--p2-ink)}
+@media (max-width:700px){
+  html.season-pause2 .puzzle-grid{grid-template-columns:repeat(2,1fr);gap:14px;max-width:460px}
+}
+
+/* Closing section: the same two glows rising from the bottom, then a
+   footer one step darker than the page. */
+html.season-pause2 .end{
+  background:
+    radial-gradient(38vw 22vw at 80% 62%,color-mix(in srgb,var(--p2-glow-r) calc(var(--p2-glow-r-a)*70%),transparent),transparent 100%),
+    radial-gradient(38vw 22vw at 20% 62%,color-mix(in srgb,var(--p2-glow-l) calc(var(--p2-glow-l-a)*70%),transparent),transparent 100%);
+}
+html.season-pause2 .end-under{display:none}
+html.season-pause2 .end h2{color:var(--p2-ink)}
+html.season-pause2 .site-footer,
+html.season-pause2 body:not(:has(.page)) footer{background:var(--p2-bg2);color:var(--p2-ink)}
+html.season-pause2 .footnote,
+html.season-pause2 .footer-copy{color:var(--p2-ink3)}
+html.season-pause2 .footer-mark{color:var(--p2-ink)}
+html.season-pause2 .footer-links a,
+html.season-pause2 body:not(:has(.page)) footer a{color:var(--p2-ink2)}
+html.season-pause2 .footer-inner{border-top-color:var(--p2-border)}
+
+/* FAQ and other blocks that hard-code the old blue ink. */
+html.season-pause2 .faq-list{border-top-color:var(--p2-border)}
+html.season-pause2 .faq-item{border-bottom-color:var(--p2-border)}
+html.season-pause2 .faq-item h3{color:var(--p2-ink)}
+html.season-pause2 .faq-item p{color:var(--p2-ink2)}
+
+/* Blog, roadmap, contact, privacy, support: sand hero, ink type, cream cards. */
+html.season-pause2 body:not(:has(.page)){background:var(--p2-bg);color:var(--p2-ink)}
+html.season-pause2 .hero{
+  position:relative;overflow:hidden;color:var(--p2-ink);
+  background:
+    radial-gradient(50vw 30vw at 100% 0,color-mix(in srgb,var(--p2-glow-r) calc(var(--p2-glow-r-a)*100%),transparent),transparent 70%),
+    radial-gradient(50vw 30vw at 0 0,color-mix(in srgb,var(--p2-glow-l) calc(var(--p2-glow-l-a)*100%),transparent),transparent 70%),
+    var(--p2-bg);
+}
+html.season-pause2 .hero h1{color:var(--p2-ink)}
+html.season-pause2 .hero p{color:var(--p2-ink2)}
+html.season-pause2 article p,
+html.season-pause2 article li{color:color-mix(in srgb,var(--p2-ink) 86%,transparent)}
+html.season-pause2 article h2,
+html.season-pause2 article h3,
+html.season-pause2 article strong,
+html.season-pause2 article .lede{color:var(--p2-ink)}
+html.season-pause2 article a,
+html.season-pause2 article li a{color:var(--p2-link);text-decoration-color:color-mix(in srgb,var(--p2-link) 45%,transparent)}
+html.season-pause2 article blockquote{border-left-color:var(--p2-blue);color:var(--p2-ink)}
+html.season-pause2 .cta-box{background:var(--p2-card);border:1px solid var(--p2-border);box-shadow:var(--p2-shadow)}
+html.season-pause2 .cta-box h3{color:var(--p2-ink)}
+html.season-pause2 .cta-box p{color:var(--p2-ink2)}
+html.season-pause2 main p,
+html.season-pause2 main li,
+html.season-pause2 .legal p,
+html.season-pause2 .legal li,
+html.season-pause2 .section-head p,
+html.season-pause2 .vote-section p.lede,
+html.season-pause2 .email-fallback{color:color-mix(in srgb,var(--p2-ink) 84%,transparent)}
+html.season-pause2 main h2,
+html.season-pause2 main h3,
+html.season-pause2 .legal h2,
+html.season-pause2 .legal h3{color:var(--p2-ink)}
+html.season-pause2 main a,
+html.season-pause2 .legal a{color:var(--p2-link)}
