@@ -51,7 +51,7 @@
     },
     // Pause 2.0: sand paper, Source Serif 4 titles, Bricolage Grotesque text,
     // Pause blue. Follows the visitor's light/dark setting (Midnight in dark),
-    // and the puzzle art swaps with it. All 13 puzzles.
+    // and the puzzle art swaps with it. All 12 puzzles (Gratitude is retired from the app, release B).
     pause2: {
       font: 'Source+Serif+4:opsz,wght@8..60,600&family=Bricolage+Grotesque:opsz,wght@12..96,300..600',
       dual: true,
@@ -60,13 +60,13 @@
         'Five Letters': 'five-letters', 'Memory Match': 'memory-match',
         'Connect the Dots': 'connect-the-dots', 'Connect the Colors': 'connect-the-colors',
         'Maze': 'maze', 'Ball Sort': 'ball-sort', 'Sliding Tile': 'sliding-tile',
-        'Sixdoku': 'sixdoku', 'Gratitude': 'gratitude', 'Traffic Jam': 'traffic-jam',
+        'Sixdoku': 'sixdoku', 'Traffic Jam': 'traffic-jam',
         'Water the Garden': 'water-the-garden'
       },
       feature: '<img data-art="water-the-garden" alt="Water the Garden puzzle" width="600" height="600">' +
         '<div><span class="chip">New puzzle</span><h3>Water the Garden</h3>' +
         '<p>Lay the pipes from the valve to every flower bed, then open the valve and watch the garden bloom. Three rounds, easy to hard.</p>' +
-        '<p class="note">Puzzle number 13.</p></div>'
+        '<p class="note">Puzzle number 12.</p></div>'
     }
   };
   // Site icon (browser tab, home-screen bookmark): the app's icon for the
@@ -130,7 +130,7 @@
     var names = cfg.art || art;
     var count = Object.keys(names).length;
     var head = document.querySelector('.puzzles-beat h2');
-    if (head && count === 13) head.textContent = 'Thirteen calming puzzles.';
+    if (head && count === 12) head.textContent = 'Twelve calming puzzles.';
     var seen = {};
     grid.querySelectorAll('.puzzle-tile').forEach(function (tile) {
       var name = tile.querySelector('figcaption').textContent.trim();
