@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // Gated behind cookie consent (see banner near end of <body>): nothing
+  // below runs until the visitor clicks "Accept".
+  function pauseLoadAnalytics(){
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-41BC9Q0BG0';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-41BC9Q0BG0');
+
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.uid=t.uid||[],t.uid.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tPxxYTZecbw68N8ZTjLtTDJawHavVP7KWQDt2kSNSm7E', {
+      api_host: 'https://us.i.posthog.com',
+      person_profiles: 'always'
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          posthog.capture('app_store_link_clicked', { link_location: link.className || 'unknown' });
+        });
+      });
+    });
+  }
+
+  if (localStorage.getItem('pause_analytics_consent') === 'granted') {
+    pauseLoadAnalytics();
+  }
+</script>
+<title>Addicted to Building With AI? Same Dopamine Loop, Different Trigger | Pause</title>
+<meta name="description" content="I built an app to stop scrolling, then got hooked on building with AI. Why creating can turn into the same loop, and what's helping me find a stopping point.">
+<meta property="og:title" content="Addicted to Building With AI? Same Dopamine Loop, Different Trigger">
+<meta property="og:description" content="I built an app to stop scrolling, then got hooked on building with AI. Why creating can turn into the same loop, and what's helping me find a stopping point.">
+<meta property="og:image" content="https://try-pause.com/assets/og-thumbnail.png">
+<meta property="og:url" content="https://try-pause.com/blog/addicted-to-building-with-ai.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Addicted to Building With AI? Same Dopamine Loop, Different Trigger">
+<meta name="twitter:description" content="I built an app to stop scrolling, then got hooked on building with AI. Why creating can turn into the same loop, and what's helping me find a stopping point.">
+<meta name="twitter:image" content="https://try-pause.com/assets/og-thumbnail.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#092663;--blue:#1873EA;--amber:#FBBC48;--cream:#F7F4EE}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--navy);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 42px;color:#fff;
+    background:rgba(13,60,168,.72);
+    backdrop-filter:saturate(150%) blur(16px);
+    -webkit-backdrop-filter:saturate(150%) blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .wordmark{font-family:'Young Serif',serif;font-size:24px;color:#fff;text-decoration:none}
+  .navlinks{display:flex;gap:34px;font-weight:300;font-size:14.5px}
+  .navlinks a{color:rgba(255,255,255,.85);text-decoration:none}
+  .navlinks a:hover{color:#fff}
+  .navcta{
+    font-weight:500;font-size:14px;padding:10px 20px;border-radius:22px;
+    border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;
+  }
+  @media (max-width:820px){ .navlinks{display:none} nav{padding:14px 20px} }
+
+  .hero{
+    padding:150px 24px 70px;text-align:center;
+    background:linear-gradient(180deg,#0B3DAE 0%,#1873EA 55%,#3E8CF0 100%);
+    color:#fff;
+  }
+  .eyebrow{
+    font-size:12px;font-weight:500;letter-spacing:2.4px;text-transform:uppercase;
+    color:var(--amber);margin-bottom:18px;
+  }
+  h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(32px,5vw,48px);margin-bottom:16px;line-height:1.15;max-width:760px;margin-left:auto;margin-right:auto}
+  .hero p{font-weight:300;font-size:16px;color:rgba(255,255,255,.75)}
+
+  article{max-width:680px;margin:0 auto;padding:64px 24px 40px;font-size:17px;line-height:1.7;font-weight:300}
+  article h2{font-family:'Young Serif',serif;font-weight:400;font-size:26px;margin:44px 0 16px;line-height:1.25;color:var(--navy)}
+  article p{margin-bottom:20px;color:rgba(9,38,99,.82)}
+  article ul{margin:0 0 24px 22px}
+  article li{margin-bottom:10px;color:rgba(9,38,99,.82)}
+  article li a{color:var(--blue)}
+  article strong{font-weight:600;color:var(--navy)}
+  article .lede{font-size:19px;font-weight:400;color:var(--navy)}
+  article blockquote{
+    margin:32px 0;padding:4px 0 4px 22px;border-left:3px solid var(--amber);
+    font-family:'Young Serif',serif;font-size:21px;font-weight:400;line-height:1.4;color:var(--navy);
+  }
+  .cta-box{
+    margin:48px 0 8px;padding:32px;border-radius:20px;text-align:center;
+    background:linear-gradient(135deg,#0B3DAE,#1873EA);color:#fff;
+  }
+  .cta-box h3{font-family:'Young Serif',serif;font-weight:400;font-size:24px;margin-bottom:10px}
+  .cta-box p{color:rgba(255,255,255,.85);font-weight:300;margin-bottom:22px}
+  .cta-box a{
+    display:inline-block;background:#fff;color:var(--navy);text-decoration:none;
+    font-weight:600;font-size:15px;padding:13px 28px;border-radius:24px;
+  }
+
+  footer{padding:48px 24px 56px}
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding-top:32px;
+    border-top:1px solid rgba(9,38,99,.12);
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  }
+  .footer-mark{font-family:'Young Serif',serif;font-size:19px}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap}
+  .footer-links a{color:rgba(9,38,99,.68);text-decoration:none;font-weight:400;font-size:13.5px}
+  .footer-links a:hover{color:var(--navy)}
+  .footer-copy{color:rgba(9,38,99,.48);font-weight:300;font-size:12.5px}
+  article > h3{font-family:'Young Serif',serif;font-weight:400;font-size:20px;margin:30px 0 10px;line-height:1.3;color:var(--navy)}
+  article ul.sources li{font-size:14.5px;margin-bottom:8px}
+</style>
+<link rel="canonical" href="https://try-pause.com/blog/addicted-to-building-with-ai.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Addicted to Building With AI? Same Dopamine Loop, Different Trigger",
+ "description": "I built an app to stop scrolling, then got hooked on building with AI. Why creating can turn into the same loop, and what's helping me find a stopping point.",
+ "datePublished": "2026-12-07",
+ "dateModified": "2026-12-07",
+ "author": {
+  "@type": "Person",
+  "name": "Carlos Velasquez",
+  "jobTitle": "Founder of Pause",
+  "url": "https://try-pause.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://try-pause.com/#org",
+  "name": "Pause",
+  "url": "https://try-pause.com/",
+  "logo": "https://try-pause.com/assets/og-thumbnail.png",
+  "founder": {
+   "@type": "Person",
+   "name": "Carlos Velasquez"
+  }
+ },
+ "mainEntityOfPage": "https://try-pause.com/blog/addicted-to-building-with-ai.html",
+ "image": "https://try-pause.com/assets/og-thumbnail.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can you get addicted to building with AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can feel that way. AI tools make the gap between an idea and a result really short, so you get a quick reward over and over, a lot like a feed. Researchers separate healthy engagement from workaholism, where you can't detach from work in an excessive and compulsive way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is building with AI better than scrolling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For me, yes. Building is creating something, and it's one of the things that keeps me happy. But it can still take over your nights and your time with family if there's nothing that ends the session."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What's the difference between being passionate about work and workaholism?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Engaged people work hard because they're passionate and enthusiastic about the work. Workaholics work hard because they can't pull away from it. The two can overlap, and workaholism has been linked to more ill-health and lower life satisfaction."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find a stopping point when I'm building with AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Make one on purpose. Write tomorrow's list before you close the laptop so the next idea is saved, and pick an outside edge for the session, like a set block of time or a family plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does having a bigger goal help?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A goal helps you choose what to build. I'm not convinced it turns the dopamine down. I still need a stopping point either way."
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" href="/favicon.png" id="site-icon">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" id="site-touch-icon">
+<link rel="stylesheet" href="/assets/seasonal.css?v=13">
+<script src="/assets/seasonal.js?v=13"></script>
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="wordmark">Pause</a>
+  <div class="navlinks">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#puzzles">Puzzles</a>
+    <a href="../roadmap.html">Roadmap</a>
+    <a href="/blog/">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+  <a href="https://apps.apple.com/app/apple-store/id6781665628?pt=127331025&amp;ct=free-december&amp;mt=8" class="navcta">Reclaim Your Time</a>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Doomscrolling</div>
+  <h1>I Built an App to Stop Scrolling. Then I Got Addicted to Building.</h1>
+  <p>By Carlos Velasquez, founder of Pause · December 7, 2026 · 7 min read</p>
+</section>
+
+<article>
+  <p class="lede">Last week I posted this on <a href="https://www.threads.com/@nocodecarlos/post/DgX617gG-3m">Threads</a>:</p>
+
+  <blockquote>I built an app to fight scrolling addiction.<br><br>Then I think I got addicted to building.<br><br>Same dopamine loop. Different trigger.</blockquote>
+
+  <p>It got more engagement than anything else I posted that week, and a lot of the replies came from people feeling the same thing. So I wanted to write it out properly.</p>
+
+  <p>Quick backstory. I built Pause because I was spending around 9 hours a day on Instagram, and I couldn't find a screen time app that was neither too restrictive nor too easy to bypass. So I made my own, and it took me down to about 1 hour a day. I'm a product designer, not an engineer, so building it meant a lot of hours working with AI tools.</p>
+
+  <p>And somewhere along the way, the thing that got me off the feed turned into a new feed.</p>
+
+  <h2>Same dopamine loop, different trigger</h2>
+  <p>Here's how I put it in the post:</p>
+
+  <blockquote>Scrolling rewards you for consuming. Building with AI rewards you for creating, and the hit arrives faster than anything I've used. A thought becomes a shipped feature in seconds.</blockquote>
+
+  <p>That speed is the whole thing. You have an idea, you type it out, and a minute later there's a working screen in front of you. Then you see one more thing to fix. Then one more feature. Just like a feed, there's no bottom. There's always a next one.</p>
+
+  <p>When someone in the replies said they open their editor at midnight to ship "one more tiny thing," my answer was "aaaand it's 3am." Because that's exactly how it goes haha.</p>
+
+  <p>And it's not only at night. Not long after I got back from a trip with my family, I woke up at 6am on a Sunday just to create two new Xcode projects. I posted about it the same morning: why do I do this to myself, and why can't I seem to stop?</p>
+
+  <h2>Somewhere in there, rest stopped feeling like progress</h2>
+  <p>One person in the replies said that's the line that hit them.</p>
+
+  <p>I wrote before about <a href="/blog/why-scrolling-feels-like-rest.html">why scrolling feels like rest</a>, even when it usually isn't. Building with AI is kind of the flip side. When every spare minute can turn into a shipped feature, resting starts to feel like falling behind.</p>
+
+  <p>One person replied that they only stop when the chunk of time they carved out around their family life runs out. I know that one. Even when I stop, it's not always over. In my reply I wrote that it happens "even after the fact, so I am there with the family but my head is still tinkering."</p>
+
+  <h2>Is it really an addiction if you're making something?</h2>
+  <p>I go back and forth on this one, and I want to be honest about it.</p>
+
+  <p>Building is a lot better than scrolling. Building apps and businesses is one of the things that keeps me happy. It's building towards something, and when you find a problem worth solving, that feeling is real. I have fun building. When someone in the replies said they're making money from their projects, I told them that sounds like addiction and time well spent at the same time.</p>
+
+  <p>But researchers do draw a line here. The EU's workplace health agency sums it up like this: people who are highly engaged work hard "because they are passionate and enthusiastic about their work," while workaholics work hard because they can't detach from their work "in an excessive and compulsive way."</p>
+
+  <p>The tricky part is that the two overlap. The same summary describes absorption, the feeling that time flies and it's hard to pull away, as part of healthy engagement. And it points to research linking that absorption to working excessively and compulsively. It also notes that workaholism has been linked to more ill-health and lower life satisfaction, and that being over-engaged can cut into family time. If work spills into home regularly, it gets in the way of actually recovering.</p>
+
+  <p>So for me the question isn't "do I love this?" I do. The question is "can I stop when I want to?"</p>
+
+  <p>Someone in the replies said the fix is having a bigger objective than money, like getting your app to 10,000 people, which means you have to go do marketing instead of just building. Maybe. But my honest answer was this: "I feel like even having objective still makes us feel that dopamine. I don't know how having the objective really decreases that." I'm still not sure a bigger goal is an off switch.</p>
+
+  <h2>What's actually helping me</h2>
+  <p>I haven't figured this out. But a few things are working.</p>
+
+  <h3>Write tomorrow's list before you stop</h3>
+  <p>This one came from the replies. Someone pointed out that building has no natural stopping point, so you have to make one: pick tomorrow's one thing before you close the laptop.</p>
+
+  <p>I've been doing a version of it. When I list out the things to do tomorrow, or in the next session, I find a good breaking point. The idea isn't lost, it's on the list, so I don't have to keep holding it in my head. That has been really helpful.</p>
+
+  <p>There's some research behind the idea too. In a small sleep lab study from Baylor University, 57 students spent five minutes before bed writing either a to-do list for the next few days or a list of things they had already finished. The researchers concluded that writing a to-do list "may aid in falling asleep." It was healthy young adults, so it's not the final word, but it matches what I've seen.</p>
+
+  <h3>Let something outside of you end the session</h3>
+  <p>Willpower is a bad stopping point at 11pm when the code is finally working. An edge that comes from outside works better: the end of a block of time you set aside, or a family plan. Like the person in the replies who stops when the time they carved out around their family runs out. It gives you a reason to close the laptop that isn't just "I feel like I should."</p>
+
+  <h3>Take a real break, and see if you can</h3>
+  <p>Over my break, my family and I went to Mexico for about 10 days, and I ran a little experiment: no AI apps and no building (my irrigation business aside). It was easy to disconnect. I had about 4 hours of screen time, mostly Disney+.</p>
+
+  <p>That was good to know. I can still unplug and not compulsively work. But being away is probably the easy version. The 6am Xcode morning happened at home, a few days after I got back.</p>
+
+  <h2>Where Pause fits in</h2>
+  <p>I'll be honest: Pause won't stop me from opening Xcode on my laptop. It's an iPhone app.</p>
+
+  <p>What it does is give your phone the same thing my tomorrow list gives my building sessions: an ending. Before you open one of the apps you pick, Pause gives you a short puzzle. Solve it and you get a session of up to 20 minutes. When it's over, the app is blocked again. Could you do another puzzle? Sure. But by then it usually feels like a natural place to stop.</p>
+
+  <p>Because you pick the apps, that can be Instagram and TikTok, or it can be the AI chat app you keep opening "for just one more idea."</p>
+
+  <p>Pause Premium is free all December, until December 31. If your phone is where your time disappears, give it a try at <a href="https://try-pause.com">try-pause.com</a>.</p>
+
+  <p>And if you've found a way to stop when building gets addictive, I'd really like to hear what works for you. <a href="https://www.threads.com/@nocodecarlos/post/DgX617gG-3m">Reply to me on Threads</a>.</p>
+
+  <h2>FAQ</h2>
+
+  <h3>Can you get addicted to building with AI?</h3>
+  <p>It can feel that way. AI tools make the gap between an idea and a result really short, so you get a quick reward over and over, a lot like a feed. Researchers separate healthy engagement from workaholism, where you can't detach from work in an excessive and compulsive way.</p>
+
+  <h3>Is building with AI better than scrolling?</h3>
+  <p>For me, yes. Building is creating something, and it's one of the things that keeps me happy. But it can still take over your nights and your time with family if there's nothing that ends the session.</p>
+
+  <h3>What's the difference between being passionate about work and workaholism?</h3>
+  <p>Engaged people work hard because they're passionate and enthusiastic about the work. Workaholics work hard because they can't pull away from it. The two can overlap, and workaholism has been linked to more ill-health and lower life satisfaction.</p>
+
+  <h3>How do I find a stopping point when I'm building with AI?</h3>
+  <p>Make one on purpose. Write tomorrow's list before you close the laptop so the next idea is saved, and pick an outside edge for the session, like a set block of time or a family plan.</p>
+
+  <h3>Does having a bigger goal help?</h3>
+  <p>A goal helps you choose what to build. I'm not convinced it turns the dopamine down. I still need a stopping point either way.</p>
+
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="/blog/why-scrolling-feels-like-rest.html">Why Scrolling Feels Like Rest (And Why It Usually Isn't)</a></li>
+    <li><a href="/blog/why-you-cant-stop-doomscrolling.html">Why You Can't Stop Doomscrolling (And What Actually Helps)</a></li>
+    <li><a href="/blog/what-to-do-instead-of-doomscrolling.html">What to Do Instead of Doomscrolling (When Boredom Hits)</a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <p>All pages below were read on December 7, 2026.</p>
+  <ul class="sources">
+    <li>Baylor University. (2018, January 11). Can Writing Your 'To-Do's' Help You to Doze? Baylor Study Suggests Jotting Down Tasks Can Speed the Trip to Dreamland. <a href="https://news.web.baylor.edu/news/story/2018/can-writing-your-dos-help-you-doze-baylor-study-suggests-jotting-down-tasks-can">news.web.baylor.edu</a></li>
+    <li>European Agency for Safety and Health at Work (EU-OSHA), OSHwiki. Work engagement: drivers and effects (latest update June 30, 2024). <a href="https://oshwiki.osha.europa.eu/en/themes/work-engagement-drivers-and-effects">oshwiki.osha.europa.eu</a></li>
+  </ul>
+  <div class="cta-box">
+    <h3>Try it for yourself</h3>
+    <p>Pause adds a few seconds of intention before the apps that eat your day. Free for one app, iPhone only.</p>
+    <a href="https://apps.apple.com/app/apple-store/id6781665628?pt=127331025&amp;ct=free-december&amp;mt=8">Download on the App Store</a>
+  </div>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mark">Pause</div>
+    <div class="footer-links">
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="/blog/">Blog</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+    <div class="footer-copy">© 2026 Pause. Made for scrolling on purpose.</div>
+  </div>
+</footer>
+
+
+<div id="pause-cookie-banner" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#092663;color:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-family:'Poppins',system-ui,sans-serif;">
+  <p style="margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:300;">I use cookies to understand how visitors interact with the website. No data is sold. <a href="../privacy/" style="color:#FBBC48;text-decoration:underline;">Privacy Policy</a></p>
+  <div style="display:flex;gap:12px;justify-content:flex-end;">
+    <button id="pause-cookie-decline" style="background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;">Decline</button>
+    <button id="pause-cookie-accept" style="background:#1873EA;border:none;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'pause_analytics_consent';
+  if (localStorage.getItem(KEY)) return; // already decided on a prior visit
+  var banner = document.getElementById('pause-cookie-banner');
+  banner.style.display = 'block';
+  document.getElementById('pause-cookie-accept').onclick = function () {
+    localStorage.setItem(KEY, 'granted');
+    banner.style.display = 'none';
+    if (typeof pauseLoadAnalytics === 'function') pauseLoadAnalytics();
+  };
+  document.getElementById('pause-cookie-decline').onclick = function () {
+    localStorage.setItem(KEY, 'denied');
+    banner.style.display = 'none';
+  };
+})();
+</script>
+</body>
+</html>

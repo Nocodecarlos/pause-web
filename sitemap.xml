@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://try-pause.com/blog/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -27,6 +27,12 @@
   <url>
     <loc>https://try-pause.com/blog/how-to-stop-scrolling-in-bed.html</loc>
     <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://try-pause.com/blog/addicted-to-building-with-ai.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
