@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // Gated behind cookie consent (see banner near end of <body>) — nothing
+  // below runs until the visitor clicks "Accept".
+  function pauseLoadAnalytics(){
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-41BC9Q0BG0';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-41BC9Q0BG0');
+
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.uid=t.uid||[],t.uid.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tPxxYTZecbw68N8ZTjLtTDJawHavVP7KWQDt2kSNSm7E', {
+      api_host: 'https://us.i.posthog.com',
+      person_profiles: 'always'
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          posthog.capture('app_store_link_clicked', { link_location: link.className || 'unknown' });
+        });
+      });
+    });
+  }
+
+  if (localStorage.getItem('pause_analytics_consent') === 'granted') {
+    pauseLoadAnalytics();
+  }
+</script>
+<title>Why Swapping One Feed for Another Doesn&#x27;t Fix Doomscrolling | Pause</title>
+<meta name="description" content="Deleted Instagram and now scrolling something else? Here&#x27;s why the habit follows you from feed to feed, what the research says, and what to change instead.">
+<meta property="og:title" content="Why Swapping One Feed for Another Doesn&#x27;t Fix Doomscrolling">
+<meta property="og:description" content="Deleted Instagram and now scrolling something else? Here&#x27;s why the habit follows you from feed to feed, what the research says, and what to change instead.">
+<meta property="og:image" content="https://try-pause.com/assets/og-thumbnail.png">
+<meta property="og:url" content="https://try-pause.com/blog/why-swapping-feeds-doesnt-stop-doomscrolling.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Swapping One Feed for Another Doesn&#x27;t Fix Doomscrolling">
+<meta name="twitter:description" content="Deleted Instagram and now scrolling something else? Here&#x27;s why the habit follows you from feed to feed, what the research says, and what to change instead.">
+<meta name="twitter:image" content="https://try-pause.com/assets/og-thumbnail.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#092663;--blue:#1873EA;--amber:#FBBC48;--cream:#F7F4EE}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--navy);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 42px;color:#fff;
+    background:rgba(13,60,168,.72);
+    backdrop-filter:saturate(150%) blur(16px);
+    -webkit-backdrop-filter:saturate(150%) blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .wordmark{font-family:'Young Serif',serif;font-size:24px;color:#fff;text-decoration:none}
+  .navlinks{display:flex;gap:34px;font-weight:300;font-size:14.5px}
+  .navlinks a{color:rgba(255,255,255,.85);text-decoration:none}
+  .navlinks a:hover{color:#fff}
+  .navcta{
+    font-weight:500;font-size:14px;padding:10px 20px;border-radius:22px;
+    border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;
+  }
+  @media (max-width:820px){ .navlinks{display:none} nav{padding:14px 20px} }
+
+  .hero{
+    padding:150px 24px 70px;text-align:center;
+    background:linear-gradient(180deg,#0B3DAE 0%,#1873EA 55%,#3E8CF0 100%);
+    color:#fff;
+  }
+  .eyebrow{
+    font-size:12px;font-weight:500;letter-spacing:2.4px;text-transform:uppercase;
+    color:var(--amber);margin-bottom:18px;
+  }
+  h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(32px,5vw,48px);margin-bottom:16px;line-height:1.15;max-width:760px;margin-left:auto;margin-right:auto}
+  .hero p{font-weight:300;font-size:16px;color:rgba(255,255,255,.75)}
+
+  article{max-width:680px;margin:0 auto;padding:64px 24px 40px;font-size:17px;line-height:1.7;font-weight:300}
+  article h2{font-family:'Young Serif',serif;font-weight:400;font-size:26px;margin:44px 0 16px;line-height:1.25;color:var(--navy)}
+  article p{margin-bottom:20px;color:rgba(9,38,99,.82)}
+  article ul{margin:0 0 24px 22px}
+  article li{margin-bottom:10px;color:rgba(9,38,99,.82)}
+  article li a{color:var(--blue)}
+  article strong{font-weight:600;color:var(--navy)}
+  article .lede{font-size:19px;font-weight:400;color:var(--navy)}
+  article blockquote{
+    margin:32px 0;padding:4px 0 4px 22px;border-left:3px solid var(--amber);
+    font-family:'Young Serif',serif;font-size:21px;font-weight:400;line-height:1.4;color:var(--navy);
+  }
+  .cta-box{
+    margin:48px 0 8px;padding:32px;border-radius:20px;text-align:center;
+    background:linear-gradient(135deg,#0B3DAE,#1873EA);color:#fff;
+  }
+  .cta-box h3{font-family:'Young Serif',serif;font-weight:400;font-size:24px;margin-bottom:10px}
+  .cta-box p{color:rgba(255,255,255,.85);font-weight:300;margin-bottom:22px}
+  .cta-box a{
+    display:inline-block;background:#fff;color:var(--navy);text-decoration:none;
+    font-weight:600;font-size:15px;padding:13px 28px;border-radius:24px;
+  }
+
+  footer{padding:48px 24px 56px}
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding-top:32px;
+    border-top:1px solid rgba(9,38,99,.12);
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  }
+  .footer-mark{font-family:'Young Serif',serif;font-size:19px}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap}
+  .footer-links a{color:rgba(9,38,99,.68);text-decoration:none;font-weight:400;font-size:13.5px}
+  .footer-links a:hover{color:var(--navy)}
+  .footer-copy{color:rgba(9,38,99,.48);font-weight:300;font-size:12.5px}
+  article > h3{font-family:'Young Serif',serif;font-weight:400;font-size:20px;margin:30px 0 10px;line-height:1.3;color:var(--navy)}
+  article ul.sources li{font-size:14.5px;margin-bottom:8px}
+</style>
+<link rel="canonical" href="https://try-pause.com/blog/why-swapping-feeds-doesnt-stop-doomscrolling.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Why Swapping One Feed for Another Doesn't Fix Doomscrolling",
+ "description": "Deleted Instagram and now scrolling something else? Here's why the habit follows you from feed to feed, what the research says, and what to change instead.",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Person",
+  "name": "Carlos Velasquez",
+  "jobTitle": "Founder of Pause",
+  "url": "https://try-pause.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://try-pause.com/#org",
+  "name": "Pause",
+  "url": "https://try-pause.com/",
+  "logo": "https://try-pause.com/assets/og-thumbnail.png",
+  "founder": {
+   "@type": "Person",
+   "name": "Carlos Velasquez"
+  }
+ },
+ "mainEntityOfPage": "https://try-pause.com/blog/why-swapping-feeds-doesnt-stop-doomscrolling.html",
+ "image": "https://try-pause.com/assets/og-thumbnail.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why do I scroll something else when I delete an app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The urge is tied to a moment in your day, like waiting in line or the first minute after you wake up. Habit research finds that about 43% of everyday actions are habits tied to a familiar context, so when the app disappears the cue still fires and your hand reaches for whatever is nearest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does making my feed boring help me scroll less?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not reliably. Wanting and liking run on separate systems in the brain, and rewards that arrive unpredictably are slow to fade. A dull feed that still pays out now and then can keep you scrolling to find the good one. I'd change the format and the context before the content."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it fine to replace doomscrolling with another app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on whether the new thing has an ending. A newsletter issue, a podcast episode or a chapter finishes. Another bottomless feed keeps the missing stopping cue, so the same loop can run on a different app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I replace doomscrolling with?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick one small, specific thing for each moment you normally scroll, and decide it ahead of time. I wrote a replacement menu by moment in What to Do Instead of Doomscrolling."
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" href="/favicon.png" id="site-icon">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" id="site-touch-icon">
+<link rel="stylesheet" href="/assets/seasonal.css?v=13">
+<script src="/assets/seasonal.js?v=13"></script>
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="wordmark">Pause</a>
+  <div class="navlinks">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#puzzles">Puzzles</a>
+    <a href="../roadmap.html">Roadmap</a>
+    <a href="/blog/">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+  <a href="https://apps.apple.com/app/apple-store/id6781665628?pt=127331025&amp;ct=free-december&amp;mt=8" class="navcta">Reclaim Your Time</a>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Habits</div>
+  <h1>Why Swapping One Feed for Another Doesn&#x27;t Fix Doomscrolling</h1>
+  <p>By Carlos Velasquez, founder of Pause · December 11, 2026 · 7 min read</p>
+</section>
+
+<article>
+  <p class="lede">I took Instagram from about 9 hours a day to about 1. Then I started wondering where the other 8 hours went.</p>
+
+  <p>They didn't turn into long walks and finished books. A lot of them went into building apps, and I wrote about how that turned into a feed of its own in <a href="/blog/addicted-to-building-with-ai.html" style="color:var(--blue)">I Built an App to Stop Scrolling. Then I Got Addicted to Building</a>.</p>
+
+  <p>That story keeps showing up in other people's posts, too. Someone deleted Instagram and now reads Substack for hours. Someone unfollowed every entertaining account to make their feed boring, and scrolled more afterward. Someone is planning to scroll less in the new year and fill the time with reading and journaling, which is a good plan that leaves a lot of room for the old habit to find a new home. The feed changes and the loop stays.</p>
+
+  <p><strong>The short answer:</strong> the habit lives in the moments of your day, and a feed that never ends is the thing that keeps it going. Swapping one endless feed for another leaves both in place. Change the format, change the context, and decide ahead of time what fills each moment.</p>
+
+  <h2>Why the loop survives when the app is gone</h2>
+
+  <h3>The cue lives in your day</h3>
+
+  <p>In a diary study from 2002, Wendy Wood and her colleagues found that about 43% of everyday actions were habits, the kind people repeat in the same setting while their mind is somewhere else. A habit gets attached to a context: the couch after dinner, the line at the coffee shop, the first minute after your alarm.</p>
+
+  <p>So when an app disappears, the cue is still there. Your hand still goes to the phone and your brain still wants a quick hit. It grabs whatever is closest, which is how Instagram turns into Substack Notes, which turns into YouTube Shorts.</p>
+
+  <h3>A bottomless format keeps the problem going</h3>
+
+  <p>Picture a soup bowl that quietly refills itself. You'd keep eating, because nothing ever tells you the bowl is empty. Feeds work that way. There's no last page, no credits, no end of the episode, so the decision to stop has to come from you every single time.</p>
+
+  <p>That's why the format matters as much as the app. Instagram, Threads, Substack Notes, the news, a game's endless levels. Moving from one bottomless bowl to another doesn't give you the missing signal.</p>
+
+  <h3>Making the feed boring can backfire</h3>
+
+  <p>Kent Berridge and Terry Robinson have spent decades showing that wanting something and liking it run on different systems in the brain. Wanting can stay strong while the enjoyment shrinks. Separately, B.F. Skinner's work on reward schedules showed that rewards arriving unpredictably are very slow to fade.</p>
+
+  <p>Put those together and you get a pattern I've seen in people's posts, though I haven't seen it tested on feeds directly, so treat it as my reading of the research. A boring feed still pays out now and then. The wanting stays, the average reward drops, and you may scroll longer hoping to find the good one.</p>
+
+  <h2>What I'd change instead</h2>
+
+  <ul>
+    <li><strong>Change the format along with the app.</strong> Pick things that end: a newsletter issue, a podcast episode, a chapter, a finished page. Finishing gives your brain the stopping cue a feed never gives it.</li>
+    <li><strong>Change the context.</strong> In a 2005 study, Wood and colleagues followed students who transferred universities and found that habits weakened when the surroundings changed. The same idea is why moving my social apps off my phone and onto my desktop worked for me. The old cue stops finding the old app.</li>
+    <li><strong>Decide what fills each moment ahead of time.</strong> Mornings, waiting minutes, work breaks, evenings, bed. One small thing per moment. I put together a menu in <a href="/blog/what-to-do-instead-of-doomscrolling.html">What to Do Instead of Doomscrolling</a>.</li>
+    <li><strong>Put a few seconds in front of the apps you open on autopilot.</strong> A little friction turns the reflex back into a choice. That's the idea behind Pause, and a timer or a puzzle does the job.</li>
+    <li><strong>Watch where the hours go for two weeks.</strong> In a large experiment, Hunt Allcott and colleagues paid people to deactivate Facebook for four weeks. Those people spent more time on offline activities like seeing friends and family, and their use stayed lower afterward. Hours that have somewhere to go loosen the habit. Mine went into building, so I keep an eye on that too.</li>
+  </ul>
+
+  <p>None of this needs a perfect week. If you notice the swap, you've already done the hard part, because the loop only works while it stays invisible.</p>
+
+  <div class="cta-box">
+    <h3>Try it for yourself</h3>
+    <p>Pause adds a few seconds of intention before the apps that eat your day. Free for one app, iPhone only.</p>
+    <a href="https://apps.apple.com/app/apple-store/id6781665628?pt=127331025&amp;ct=free-december&amp;mt=8">Download on the App Store</a>
+  </div>
+
+  <h2>FAQ</h2>
+  <h3>Why do I scroll something else when I delete an app?</h3>
+  <p>The urge is tied to a moment in your day, like waiting in line or the first minute after you wake up. Habit research finds that about 43% of everyday actions are habits tied to a familiar context, so when the app disappears the cue still fires and your hand reaches for whatever is nearest.</p>
+
+  <h3>Does making my feed boring help me scroll less?</h3>
+  <p>Not reliably. Wanting and liking run on separate systems in the brain, and rewards that arrive unpredictably are slow to fade. A dull feed that still pays out now and then can keep you scrolling to find the good one. I'd change the format and the context before the content.</p>
+
+  <h3>Is it fine to replace doomscrolling with another app?</h3>
+  <p>It depends on whether the new thing has an ending. A newsletter issue, a podcast episode or a chapter finishes. Another bottomless feed keeps the missing stopping cue, so the same loop can run on a different app.</p>
+
+  <h3>What should I replace doomscrolling with?</h3>
+  <p>Pick one small, specific thing for each moment you normally scroll, and decide it ahead of time. I wrote a replacement menu by moment in What to Do Instead of Doomscrolling.</p>
+
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="/blog/what-to-do-instead-of-doomscrolling.html">What to Do Instead of Doomscrolling (When Boredom Hits)</a></li>
+    <li><a href="/blog/why-you-cant-stop-doomscrolling.html">Why You Can't Stop Doomscrolling (And What Actually Helps)</a></li>
+    <li><a href="/blog/addicted-to-building-with-ai.html">I Built an App to Stop Scrolling. Then I Got Addicted to Building.</a></li>
+    <li><a href="/blog/why-scrolling-feels-like-rest.html">Why Scrolling Feels Like Rest (And Why It Usually Isn't)</a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>Wood, W., Quinn, J. M., &amp; Kashy, D. A. (2002). Habits in everyday life: Thought, emotion, and action. <em>Journal of Personality and Social Psychology</em>, 83(6), 1281-1297.</li>
+    <li>Wood, W., Tam, L., &amp; Witt, M. G. (2005). Changing circumstances, disrupting habits. <em>Journal of Personality and Social Psychology</em>, 88(6), 918-933.</li>
+    <li>Berridge, K. C., &amp; Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. <em>American Psychologist</em>, 71(8), 670-679.</li>
+    <li>Ferster, C. B., &amp; Skinner, B. F. (1957). <em>Schedules of Reinforcement</em>. Appleton-Century-Crofts.</li>
+    <li>Allcott, H., Braghieri, L., Eichmeyer, S., &amp; Gentzkow, M. (2020). The welfare effects of social media. <em>American Economic Review</em>, 110(3), 629-676.</li>
+  </ul>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mark">Pause</div>
+    <div class="footer-links">
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="/blog/">Blog</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+    <div class="footer-copy">© 2026 Pause. Made for scrolling on purpose.</div>
+  </div>
+</footer>
+
+
+<div id="pause-cookie-banner" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#092663;color:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-family:'Poppins',system-ui,sans-serif;">
+  <p style="margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:300;">I use cookies to understand how visitors interact with the website. No data is sold. <a href="../privacy/" style="color:#FBBC48;text-decoration:underline;">Privacy Policy</a></p>
+  <div style="display:flex;gap:12px;justify-content:flex-end;">
+    <button id="pause-cookie-decline" style="background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;">Decline</button>
+    <button id="pause-cookie-accept" style="background:#1873EA;border:none;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'pause_analytics_consent';
+  if (localStorage.getItem(KEY)) return; // already decided on a prior visit
+  var banner = document.getElementById('pause-cookie-banner');
+  banner.style.display = 'block';
+  document.getElementById('pause-cookie-accept').onclick = function () {
+    localStorage.setItem(KEY, 'granted');
+    banner.style.display = 'none';
+    if (typeof pauseLoadAnalytics === 'function') pauseLoadAnalytics();
+  };
+  document.getElementById('pause-cookie-decline').onclick = function () {
+    localStorage.setItem(KEY, 'denied');
+    banner.style.display = 'none';
+  };
+})();
+</script>
+</body>
+</html>
