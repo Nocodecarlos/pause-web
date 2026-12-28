@@ -35,122 +35,294 @@
     pauseLoadAnalytics();
   }
 </script>
-<title>Pause for teens: a moment before the feed</title>
+<title>Pause for teens: scroll on purpose</title>
 <link rel="canonical" href="https://try-pause.com/parents/">
-<meta name="description" content="Teens grab their phones to fidget or reset. Pause puts a short, calm puzzle between that grab and the apps they pick, so they get a second to think. For iPhone.">
-<meta property="og:title" content="Pause for teens: a moment before the feed">
-<meta property="og:description" content="Teens grab their phones to fidget or reset. Pause puts a short, calm puzzle between that grab and the apps they pick, so they get a second to think. For iPhone.">
+<meta name="description" content="Pause puts a short, calm puzzle in front of the apps your teen picks. They solve it, choose how long to stay, and the pause comes back on its own. For iPhone, ages 13 and up.">
+<meta property="og:title" content="Pause for teens: scroll on purpose">
+<meta property="og:description" content="Pause puts a short, calm puzzle in front of the apps your teen picks. They solve it, choose how long to stay, and the pause comes back on its own. For iPhone, ages 13 and up.">
 <meta property="og:image" content="https://try-pause.com/assets/parents/og-parents.jpg">
 <meta property="og:url" content="https://try-pause.com/parents/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pause for teens: a moment before the feed">
-<meta name="twitter:description" content="Teens grab their phones to fidget or reset. Pause puts a short, calm puzzle between that grab and the apps they pick, so they get a second to think. For iPhone.">
+<meta name="twitter:title" content="Pause for teens: scroll on purpose">
+<meta name="twitter:description" content="Pause puts a short, calm puzzle in front of the apps your teen picks. They solve it, choose how long to stay, and the pause comes back on its own. For iPhone, ages 13 and up.">
 <meta name="twitter:image" content="https://try-pause.com/assets/parents/og-parents.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  /* Colours, type and the button come from the 2.0 theme in seasonal.css.
-     This file only sets layout, on an 8px grid. */
+  /* Same story layout as the homepage: the phone stays put while the copy
+     scrolls. Colours, type and buttons come from the 2.0 theme (seasonal.css).
+     Spacing sits on an 8px grid. */
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{-webkit-font-smoothing:antialiased;font-size:18px;line-height:1.6;overflow-x:clip}
-  /* Sand grain sits under the content, so app screens and cards stay clean. */
-  .hero::before,section::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    background-size:200px 200px;mix-blend-mode:var(--p2-grain-blend);opacity:var(--p2-grain-a);
-  }
+  body{-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6;overflow-x:clip}
+  p,li,summary{text-wrap:pretty}
+  h1,h2,.small,.captions strong{text-wrap:balance}
+  a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--p2-link);outline-offset:4px;border-radius:8px}
+
+  .page{position:relative}
+  .page::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1}
 
   nav{
     position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;align-items:center;justify-content:space-between;
     padding:16px 40px;border-bottom:1px solid transparent;
+    transition:background .35s ease,border-color .35s ease;
   }
   .wordmark{font-size:24px;text-decoration:none}
-  .navlinks{display:flex;gap:32px;font-size:15px}
+  .navlinks{display:flex;gap:32px;font-size:16px}
   .navlinks a{text-decoration:none}
-  @media (max-width:900px){.navlinks{display:none} nav{padding:8px 24px;min-height:56px}}
 
-  .wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 24px}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--p2-link);outline-offset:4px;border-radius:8px}
-
-  .hero{padding:136px 0 0}
-  .hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
-  .intro{padding-bottom:72px}
-  .eyebrow{font-size:15px;font-weight:500;margin-bottom:16px}
-  h1{font-size:clamp(44px,6.4vw,80px);line-height:1.04;margin-bottom:24px;text-wrap:balance}
-  .hero .sub{font-size:20px;max-width:32em;margin-bottom:32px}
+  /* ---- The story ---- */
+  .story{
+    position:relative;z-index:10;max-width:1440px;margin:0 auto;padding:0 56px;
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;
+  }
+  .chapters{display:flex;flex-direction:column}
+  .chapter{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    opacity:.35;transition:opacity .6s ease;
+  }
+  .chapter.active{opacity:1}
+  h1{font-size:clamp(56px,7vw,96px);line-height:1.02;margin-bottom:24px}
+  h1 .dot{color:var(--p2-link)}
+  .chapter h2{font-size:clamp(40px,5.5vw,72px);line-height:1.04;margin-bottom:24px}
+  .chapter p{font-size:20px;line-height:1.6;max-width:24em}
+  .chapter .appstore{margin-top:32px}
+  .chapter .small,.end .small{font-size:16px;line-height:1.5;margin-top:16px;max-width:28em}
   .appstore{
-    display:inline-flex;align-items:center;justify-content:center;min-height:56px;
-    padding:0 32px;border-radius:16px;font-size:18px;font-weight:500;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;
+    border-radius:16px;font-size:16px;font-weight:500;text-decoration:none;
   }
-  .small{font-size:15px;line-height:1.5;margin-top:16px;max-width:30em}
-  .phone{align-self:end;height:560px;overflow:hidden;display:flex;justify-content:center}
-  .phone img{width:360px;height:559px;display:block;border-radius:62px 62px 0 0}
 
-  section{position:relative;padding:96px 0}
-  p,li{text-wrap:pretty}
-  main h2{font-size:clamp(32px,4vw,48px);line-height:1.1;text-wrap:balance;filter:url(#p2-carve-light)}
-  @media (prefers-color-scheme:dark){main h2{filter:url(#p2-carve-dark)}}
-  .split{display:grid;grid-template-columns:5fr 7fr;gap:64px}
-  .split p+p,.split ul+p{margin-top:16px}
-  .split p,.split li{max-width:36em}
-  main a:not(.appstore){text-underline-offset:3px}
-
-  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
-  .steps img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:var(--p2-shadow);margin-bottom:24px}
-
-  .band{background:var(--p2-bg2)}
-
-  .numbered{list-style:none;counter-reset:n;margin-top:32px}
-  .numbered li{counter-increment:n;position:relative;padding-left:56px}
-  .numbered li+li{margin-top:24px}
-  .numbered li::before{
-    content:counter(n);position:absolute;left:0;top:-6px;width:32px;
-    font:600 32px/40px 'Source Serif 4',serif;color:var(--p2-link);
+  .phone-col{position:relative}
+  .phone-sticky{
+    position:sticky;top:0;height:100vh;padding:88px 0 24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
   }
-  .plain{list-style:none}
-  .plain li+li{margin-top:16px;padding-top:16px;border-top:1px solid var(--p2-border)}
+  .captions{display:none}
+  /* ---------- Device: iPhone 15 Pro-ish, titanium ---------- */
+  .phone{
+    position:relative;
+    height:min(740px, calc(100vh - 200px));
+    aspect-ratio:430/876;
+    border-radius:58px;
+    /* brushed-titanium rail */
+    background:linear-gradient(145deg,#8d8f94 0%,#5c5e63 18%,#3f4145 38%,#75777c 52%,#3a3c40 70%,#6e7075 88%,#4a4c50 100%);
+    padding:3px;
+    box-shadow:
+      0 50px 100px rgba(3,8,45,.55),
+      0 8px 24px rgba(3,8,45,.35),
+      inset 0 0 0 .5px rgba(255,255,255,.35);
+  }
+  /* inner black body between rail and glass */
+  .bezel{
+    position:absolute;inset:3px;border-radius:55px;
+    background:#0a0a0c;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+  }
+  /* physical buttons */
+  .phone::before,.phone::after{
+    content:"";position:absolute;border-radius:2px;
+    background:linear-gradient(180deg,#75777c,#46484c);
+    box-shadow:inset 0 .5px 0 rgba(255,255,255,.4);
+  }
+  .phone::before{ left:-2.5px;top:21%;width:3px;height:5.5%; }   /* volume up   */
+  .phone::after { right:-2.5px;top:25%;width:3px;height:9%;  }   /* side button */
 
-  .plans{display:grid;gap:16px}
-  .plans p+p{margin-top:0}
-  .plans strong{color:var(--p2-ink);font-weight:600}
-  .offer{margin-top:32px;padding:32px;border-radius:24px;background:var(--p2-card);box-shadow:var(--p2-shadow)}
-  .offer .lead{font-size:24px;line-height:1.35;color:var(--p2-ink)}
-  html.season-pause2 .offer .lead{font-family:'Source Serif 4',serif;font-weight:600;letter-spacing:-.015em;color:var(--p2-ink)}
+  .screen{
+    position:absolute;inset:11px;border-radius:47px;overflow:hidden;
+    background:#000;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.9);
+    /* Everything inside the screen is sized in cqw so the whole UI scales
+       proportionally with the phone — like a real screenshot. The app's
+       real canvas is 393pt wide, so  Npt → (N / 393 * 100)cqw. */
+    container-type:size;
+  }
+  /* glass glare */
+  .screen::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:40;
+    background:linear-gradient(118deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.045) 18%,transparent 42%);
+  }
+  /* Dynamic Island */
+  .island{
+    position:absolute;top:3cqw;left:50%;transform:translateX(-50%);
+    width:29cqw;height:8.4cqw;
+    background:#000;border-radius:999px;z-index:35;
+  }
+  /* iOS status bar */
+  .statusbar{
+    position:absolute;top:0;left:0;right:0;height:13cqw;z-index:34;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:3.5cqw 7.6cqw 0;
+    font-family:-apple-system,'SF Pro Text','Poppins',sans-serif;
+    font-size:3.44cqw;font-weight:600;color:#fff;
+    pointer-events:none;
+  }
+  .statusbar.dark{color:#fff}
+  .sb-right{display:flex;align-items:center;gap:1.3cqw}
+  .sb-ico{height:2.8cqw;width:auto;fill:currentColor}
+  .sb-batt{
+    width:5.9cqw;height:2.9cqw;border-radius:.8cqw;
+    border:1px solid rgba(255,255,255,.5);padding:.4cqw;display:inline-block;position:relative;
+  }
+  .sb-batt::after{
+    content:"";position:absolute;right:-.8cqw;top:.9cqw;width:.4cqw;height:1cqw;
+    background:rgba(255,255,255,.5);border-radius:0 1px 1px 0;
+  }
+  .sb-batt i{display:block;height:100%;width:78%;background:#fff;border-radius:.4cqw}
+  /* Each scene stacks in the screen; opacity toggles */
+  .scene{
+    position:absolute;inset:0;
+    opacity:0;transition:opacity .5s ease;
+    display:flex;flex-direction:column;
+  }
+  .scene.on{opacity:1}
 
-  .faq h3{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:8px}
-  .faq div+div{margin-top:24px;padding-top:24px;border-top:1px solid var(--p2-border)}
+  /* Softer, warmer shadow than the homepage's: this one sits on sand. */
+  .phone{box-shadow:0 24px 56px rgba(58,36,24,.24),0 8px 16px rgba(58,36,24,.12),inset 0 0 0 .5px rgba(255,255,255,.35)}
+  /* The screens are the app itself, recorded on an iPhone in light mode, so
+     the status bar stays dark whatever the visitor's appearance. */
+  .screen{background:#F5F2EE}
+  html.season-pause2 .screen .statusbar{color:#1C1C1E}
+  html.season-pause2 .screen:has(.scene-feed.on) .statusbar{color:#fff}
+  .scene{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+  .scene.on{opacity:1}
+  .shot{position:absolute;top:0;left:-2px;width:calc(100% + 4px);max-width:none;height:100%;object-fit:cover;object-position:50% 0;display:block}
 
-  .closing{text-align:center;padding:128px 0 112px}
-  .closing h2{font-size:clamp(40px,5.6vw,64px);margin-bottom:32px}
-  .closing .small{margin-left:auto;margin-right:auto}
-  .closing .note{max-width:34em;margin:48px auto 0}
+  /* ---- Scene 3: Instagram ---- */
+  .scene-feed{background:#000;color:#fff}
+  .feed-top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14cqw 3.6cqw 2.5cqw;border-bottom:1px solid rgba(255,255,255,.08);
+    background:#000;position:relative;z-index:3;
+  }
+  .feed-app{font-family:'Young Serif',serif;font-size:5.6cqw;color:#fff}
+  .feed-icons{display:flex;gap:3.6cqw}
+  .feed-icons svg{width:5.1cqw;height:5.1cqw;stroke:#fff;fill:none;stroke-width:2}
+  /* the strip that translates as you scroll */
+  .feed-scroll{will-change:transform}
+  .stories-row{
+    display:flex;gap:3.6cqw;padding:3.6cqw;overflow:hidden;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .story-avatar{flex:0 0 auto;width:14.2cqw;text-align:center;font-size:2.5cqw;color:#ccc;font-weight:300}
+  .story-ring{
+    width:13.2cqw;height:13.2cqw;border-radius:50%;
+    background:conic-gradient(from 45deg,#E1306C,#F77737,#FCAF45,#E1306C);
+    padding:.5cqw;margin:0 auto 1cqw;
+  }
+  .story-ring div{
+    width:100%;height:100%;border-radius:50%;background:#000;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:600;font-size:3.56cqw;font-family:'Poppins';
+  }
+  .post{padding:3cqw 3.6cqw 2.5cqw}
+  .post-head{display:flex;align-items:center;gap:2.5cqw;margin-bottom:3cqw}
+  .post-avatar{width:8.1cqw;height:8.1cqw;border-radius:50%}
+  .av1{background:linear-gradient(135deg,#FCAF45,#E1306C)}
+  .av2{background:linear-gradient(135deg,#7B5CFF,#00C6FF)}
+  .av3{background:linear-gradient(135deg,#37D67A,#FBBC48)}
+  .post-user{font-size:3.05cqw;font-weight:600;color:#fff}
+  .post-img{width:100%;aspect-ratio:4/5;border-radius:2cqw}
+  .img1{background:linear-gradient(135deg,#7B5CFF 0%,#FF5A79 45%,#FBBC48 100%)}
+  .img2{background:linear-gradient(150deg,#0F2027 0%,#2C5364 40%,#00C6FF 100%)}
+  .img3{background:linear-gradient(160deg,#F7971E 0%,#FFD200 45%,#37D67A 100%)}
+  .post-actions{display:flex;gap:3.6cqw;padding:2.5cqw 0}
+  .post-actions svg{width:5.6cqw;height:5.6cqw;stroke:#fff;fill:none;stroke-width:2}
+  .post-caption{font-size:3.05cqw;color:#eee;font-weight:300;line-height:1.4}
+  .post-caption b{font-weight:600;color:#fff;margin-right:1.5cqw}
 
-  footer{padding:48px 24px 56px}
-  .footer-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:15px}
+
+  /* ---- After the story ---- */
+  #puzzles{scroll-margin-top:0}
+  .beat{position:relative;z-index:10;padding:96px 56px;text-align:center}
+  .beat h2,.testi-head h2,.faq-head h2{font-size:clamp(40px,5vw,72px);line-height:1.05}
+  .beat p{font-size:20px;line-height:1.6;max-width:32em;margin:24px auto 0}
+  .beat a,.faq-item a{color:var(--p2-link);text-underline-offset:4px}
+
+  html.season-pause2 .tiles{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:24px;max-width:1080px;margin:56px auto 0;
+  }
+  .puzzle-tile img{display:block;width:100%;aspect-ratio:1}
+  .puzzle-tile figcaption{font-size:16px;line-height:1.4;margin-top:8px}
+
+  .testimonials{position:relative;z-index:10;max-width:1192px;margin:0 auto;padding:96px 56px}
+  .testi-head,.faq-head{text-align:center;margin-bottom:56px}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testi-card{border-radius:24px;padding:24px;display:flex;flex-direction:column}
+  .stars{font-size:16px;letter-spacing:2px;margin-bottom:16px}
+  .testi-card blockquote{font-size:18px;line-height:1.55;margin-bottom:16px;flex:1}
+  .testi-card figcaption{font-size:16px}
+
+  .faq-block{position:relative;z-index:10;max-width:768px;margin:0 auto;padding:96px 24px}
+  .faq-item+.faq-item{border-top:1px solid var(--p2-border)}
+  .faq-item summary{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;
+    min-height:72px;padding:16px 0;list-style:none;font-size:20px;font-weight:600;line-height:1.35;color:var(--p2-ink);
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary svg{flex:0 0 auto;width:24px;height:24px;stroke:var(--p2-link);transition:transform .25s ease}
+  .faq-item[open] summary svg{transform:rotate(180deg)}
+  html.season-pause2 .faq-item p{font-size:16px;line-height:1.6;max-width:40em;padding-bottom:24px;color:var(--p2-ink2)}
+
+  .end{
+    position:relative;z-index:10;min-height:100vh;padding:96px 24px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .end h2{font-size:clamp(48px,7vw,96px);line-height:1.02;margin-bottom:32px;filter:url(#p2-carve-light)}
+  html.season-pause2 .end .small{color:var(--p2-ink2)}
+  html.season-pause2 .end .lead{color:var(--p2-ink);font-size:20px;margin-top:24px}
+
+  .site-footer{position:relative;z-index:10;padding:40px 56px}
+  .footer-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:16px}
   .footer-mark{font-size:20px}
   .footer-links{display:flex;gap:24px;flex-wrap:wrap}
-  .footer-links a{text-decoration:none}
+  .footer-links a{color:inherit;text-decoration:none}
 
-  /* Review copy only: anything still to confirm. Remove before publishing. */
-  mark[data-draft]{background:#FFE08A;color:#2F2723;border-radius:4px;padding:0 4px;font-size:15px}
+  @media (max-width:900px){
+    nav{padding:8px 24px;min-height:56px}
+    .navlinks{display:none}
+    /* Hero first, then the phone holds the screen and plays the whole story.
+       The chapter lines sit under it as captions, so words and phone stay
+       together. */
+    .story{display:flex;flex-direction:column;gap:0;padding:0 24px}
+    .chapters{display:contents}
+    .chapter{opacity:1}
+    .chapter[data-ch="0"]{order:1;min-height:100vh;min-height:100svh;padding:88px 0 32px}
+    .chapter:not([data-ch="0"]){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+    h1{font-size:clamp(44px,13vw,56px)}
+    .chapter p{font-size:18px}
+    .chapter .appstore{align-self:stretch}
+    .phone-col{order:2;height:440vh}
+    .phone-sticky{top:56px;height:calc(100vh - 56px);height:calc(100svh - 56px);padding:16px 0 24px;gap:16px}
+    .phone{height:auto;flex:1;min-height:0;border-radius:46px}
+    .bezel{border-radius:43px}
+    .screen{inset:9px;border-radius:37px}
+    .captions{display:grid;width:100%;text-align:center}
+    .captions div{grid-area:1/1;opacity:0;transition:opacity .35s ease}
+    .captions div.on{opacity:1}
+    .captions strong{display:block;font:600 28px/1.15 'Source Serif 4',serif;letter-spacing:-.02em;color:var(--p2-ink);margin-bottom:8px}
+    html.season-pause2 .captions strong{font-family:'Source Serif 4',serif}
+    .captions span{display:block;font-size:16px;line-height:1.5;color:var(--p2-ink2);text-wrap:balance}
 
-  @media (max-width:820px){
-    .hero{padding-top:104px}
-    .hero .wrap,.split{grid-template-columns:1fr}
-    .hero .wrap{gap:48px}
-    .intro{padding-bottom:0}
-    .split{gap:24px}
-    .hero .sub{font-size:18px}
-    .appstore{width:100%}
-    .phone{height:360px}
-    .phone img{width:300px;height:466px;border-radius:52px 52px 0 0}
-    section{padding:64px 0}
-    .steps{grid-template-columns:1fr;gap:48px;margin-top:32px}
-    .offer{padding:24px}
-    .closing{padding:80px 0}
+    .beat,.testimonials{padding:64px 24px}
+    .beat h2,.testi-head h2,.faq-head h2{font-size:40px}
+    .beat p{font-size:18px;margin-top:16px}
+    .testi-head,.faq-head{margin-bottom:32px}
+    .testi-grid{grid-template-columns:1fr;gap:16px}
+    html.season-pause2 .tiles{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;max-width:480px}
+    .puzzle-tile figcaption{font-size:14px}
+    .faq-block{padding:64px 24px}
+    .faq-item summary{font-size:18px}
+    .end{padding:64px 24px;min-height:80vh}
+    .end h2{font-size:48px}
+    .end .appstore{align-self:stretch}
+    .site-footer{padding:32px 24px}
+  }
+  @media (prefers-color-scheme:dark){.end h2{filter:url(#p2-carve-dark)}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
   }
 </style>
 <link rel="icon" type="image/png" href="/favicon.png" id="site-icon">
@@ -164,148 +336,286 @@
 <nav>
   <a href="/" class="wordmark">Pause</a>
   <div class="navlinks">
-    <a href="/#how-it-works">How it works</a>
-    <a href="/#puzzles">Puzzles</a>
+    <a href="#story">How it works</a>
+    <a href="#puzzles">Puzzles</a>
     <a href="/roadmap.html">Roadmap</a>
     <a href="/blog/">Blog</a>
     <a href="/contact.html">Contact</a>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="intro">
-      <p class="eyebrow">For parents of teens</p>
-      <h1>A moment to think before the feed</h1>
-      <p class="sub">Teens grab their phones to fidget, reset or fill a quiet minute. Pause puts a short puzzle between that grab and the apps they pick, so they get a second to decide what they came for.</p>
-      <a class="appstore" href="/poppins/?from=parents&amp;pos=hero">Download Pause</a>
-      <!-- OFFER:START --><p class="small">Podcast listeners get 1 month of Premium free with code POPPINS. iPhone only.</p><!-- OFFER:END -->
-    </div>
-    <div class="phone"><img src="/assets/parents/hero-phone.jpg" width="760" height="1180" alt="Pause on an iPhone showing Water the Garden, a puzzle where you turn pipes to bring water to the flower beds"></div>
-  </div>
-</header>
+<div class="page" id="page">
 
-<main>
-  <section class="band">
-    <div class="wrap split">
-      <h2>The reach is the habit</h2>
-      <p>Most of the time a teen picks up the phone without a plan. Waiting in the car, stuck on a math problem, needing a second. If that reach lands in a feed every time, the feed becomes the default. Pause leaves the phone in their hands and adds a few seconds where the reach can turn into a decision.</p>
+  <section class="story" id="story">
+    <div class="chapters">
+      <article class="chapter active" data-ch="0">
+        <h1>Help your teen scroll on purpose<span class="dot">.</span></h1>
+        <p class="sub">Pause puts a short puzzle in front of the apps that pull them in.</p>
+        <a class="appstore" href="/poppins/?from=parents&amp;pos=hero">Download Pause</a>
+        <!-- OFFER:START --><p class="small">1 month of Premium free with code POPPINS, then $4.99 a month.</p><!-- OFFER:END -->
+      </article>
+      <article class="chapter" data-ch="1">
+        <h2>A puzzle comes first.</h2>
+        <p>A calm moment to remember why they picked up the phone.</p>
+      </article>
+      <article class="chapter" data-ch="2">
+        <h2>They pick the time.</h2>
+        <p>Up to 20 minutes, enough to answer friends and catch up.</p>
+      </article>
+      <article class="chapter" data-ch="3">
+        <h2>Then the pause comes back.</h2>
+        <p>It steps in on its own, so you don't have to be the timer.</p>
+      </article>
     </div>
-  </section>
 
-  <section>
-    <div class="wrap">
-      <h2>How Pause works</h2>
-      <ol class="steps">
-        <li><img loading="lazy" src="/assets/parents/step-puzzle.jpg" width="720" height="900" alt="A Memory Match puzzle in Pause, with a grid of cards to flip and match"><p>Your teen taps a paused app. A short, calm puzzle shows up first.</p></li>
-        <li><img loading="lazy" src="/assets/parents/step-time.jpg" width="720" height="900" alt="The Puzzle solved screen asking how long you want to spend: 5, 10, 15 or 20 minutes"><p>They solve it and pick how long they want: 5, 10, 15 or 20 minutes.</p></li>
-        <li><img loading="lazy" src="/assets/parents/step-back.jpg" width="720" height="900" alt="The Pause screen back in front of an app, saying Solve the puzzle to continue"><p>When the time is up, the pause comes back.</p></li>
-      </ol>
-    </div>
-  </section>
+    <div class="phone-col">
+      <div class="phone-sticky">
+        <div class="phone" role="img" aria-label="Pause on an iPhone. A paused app shows a Take a Pause screen, a Water the Garden puzzle gets solved and the flowers bloom, the app opens for 20 minutes, then the Take a Pause screen comes back.">
+          <div class="bezel"></div>
+          <div class="screen">
+            <div class="statusbar">
+              <span class="sb-time">9:41</span>
+              <span class="sb-right">
+                <svg viewBox="0 0 18 12" class="sb-ico"><path d="M1 9h2v3H1zM5 6.5h2V12H5zM9 4h2v8H9zM13 1.5h2V12h-2z"/></svg>
+                <svg viewBox="0 0 16 12" class="sb-ico"><path d="M8 10.5l2-2a2.8 2.8 0 00-4 0l2 2zM8 6.2a5.6 5.6 0 013.9 1.6l1.4-1.4a7.6 7.6 0 00-10.6 0l1.4 1.4A5.6 5.6 0 018 6.2zM8 2.2a9.5 9.5 0 016.7 2.8L16 3.6a11.5 11.5 0 00-16 0l1.3 1.4A9.5 9.5 0 018 2.2z"/></svg>
+                <span class="sb-batt"><i></i></span>
+              </span>
+            </div>
+            <div class="island"></div>
 
-  <section class="band">
-    <div class="wrap split">
-      <h2>A tool they choose</h2>
-      <div>
-        <p>Pause doesn't lock anyone out. Your teen can change which apps are paused, or remove Pause, the same way you could on your own phone. I built it that way on purpose. Pause was made for people who want to change a habit, and it works best when the choice to use it is theirs.</p>
-        <p>If you want hard limits, like daily time caps or blocking an app completely, <a href="https://support.apple.com/en-us/105121" target="_blank" rel="noopener">iPhone's own parental controls</a> handle that.</p>
-      </div>
-    </div>
-  </section>
+            <!-- Screens recorded from the 2.0 app -->
+            <div class="scene on" data-scene="0"><img class="shot" src="/assets/parents/story/shield.jpg" alt=""></div>
+            <div class="scene" data-scene="1"><canvas class="shot" id="garden" width="560" height="1214"></canvas></div>
+            <div class="scene" data-scene="2"><img class="shot" src="/assets/parents/story/solved.jpg" alt=""></div>
+            <div class="scene" data-scene="3"><img class="shot" src="/assets/parents/story/unlocked.jpg" alt=""></div>
+            <div class="scene scene-feed" data-scene="4">
+              <div class="feed-top">
+                <div class="feed-app">Instagram</div>
+                <div class="feed-icons">
+                  <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.9-5.5A8 8 0 1121 12z"/></svg>
+                </div>
+              </div>
+              <div class="feed-scroll" id="feedScroll">
+                <div class="stories-row">
+                  <div class="story-avatar"><div class="story-ring"><div>k</div></div>kai</div>
+                  <div class="story-avatar"><div class="story-ring"><div>j</div></div>jen</div>
+                  <div class="story-avatar"><div class="story-ring"><div>a</div></div>ali</div>
+                  <div class="story-avatar"><div class="story-ring"><div>r</div></div>rey</div>
+                  <div class="story-avatar"><div class="story-ring"><div>s</div></div>sam</div>
+                </div>
 
-  <section>
-    <div class="wrap split">
-      <h2>Why I built it</h2>
-      <p>I'm Carlos, I'm a dad and I build Pause. I used to spend 9 hours a day on my phone. I'd delete every app, put them back later and end up right where I started, and that's how Pause came around. My screen time is down to about an hour a day now. A first phone is a fresh start, and it's a lot easier to build a good habit now than to undo one later.</p>
-    </div>
-  </section>
+                <div class="post">
+                  <div class="post-head"><div class="post-avatar av1"></div><div class="post-user">kai.morning</div></div>
+                  <div class="post-img img1"></div>
+                  <div class="post-actions">
+                    <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.9-5.5A8 8 0 1121 12z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M4 4l16 8-16 8V4z"/></svg>
+                  </div>
+                  <div class="post-caption"><b>kai.morning</b>slow start · coffee · window light</div>
+                </div>
 
-  <section class="band">
-    <div class="wrap split">
-      <h2>Set it up together</h2>
-      <div>
-        <p>It goes fairly quick. My mom set Pause up on her own in a minute or two.</p>
-        <ol class="numbered">
-          <li>Download Pause on your teen's iPhone. If Ask to Buy is on in Family Sharing, you'll get the request on your phone.</li>
-          <li>Open it and allow Screen Time access when Pause asks.</li>
-          <li>Pick the apps as a team. Ask which ones pull at them the most, so the list is theirs.</li>
-          <li>Try it once together. Tap a paused app, solve the puzzle and pick how long to stay, up to 20 minutes.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
+                <div class="post">
+                  <div class="post-head"><div class="post-avatar av2"></div><div class="post-user">ali.builds</div></div>
+                  <div class="post-img img2"></div>
+                  <div class="post-actions">
+                    <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.9-5.5A8 8 0 1121 12z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M4 4l16 8-16 8V4z"/></svg>
+                  </div>
+                  <div class="post-caption"><b>ali.builds</b>shipped the thing</div>
+                </div>
 
-  <section>
-    <div class="wrap split">
-      <h2>Good to know before you start</h2>
-      <ul class="plain">
-        <li>Pause runs on your teen's iPhone and is built on Apple's Screen Time framework. The apps you pick stay on the device.</li>
-        <li>There are no accounts and no sign in. Setup doesn't ask your teen for a name, email or age.</li>
-        <li>The free plan shows ads. Premium doesn't.</li>
-        <li>iPhone only for now. Android isn't ready yet.</li>
-        <li>Pause is for ages 13 and up.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <h2>What it costs</h2>
-      <div>
-        <div class="plans">
-          <p><strong>Free:</strong> pause 1 app with 3 rotating puzzles.</p>
-          <p><strong>Premium:</strong> every app and puzzle, no ads. $4.99 a month or $49.99 a year, with a 7 day free trial.</p>
+                <div class="post">
+                  <div class="post-head"><div class="post-avatar av3"></div><div class="post-user">rey.walks</div></div>
+                  <div class="post-img img3"></div>
+                  <div class="post-actions">
+                    <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.9-5.5A8 8 0 1121 12z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M4 4l16 8-16 8V4z"/></svg>
+                  </div>
+                  <div class="post-caption"><b>rey.walks</b>golden hour, no headphones</div>
+                </div>
+              </div>
+            </div>
+            <div class="scene" data-scene="5"><img class="shot" src="/assets/parents/story/shield-back.jpg" alt=""></div>
+          </div>
         </div>
-        <!-- OFFER:START -->
-        <div class="offer">
-          <p class="lead">Middle School Mary Poppins listeners get 1 month of Premium free with code POPPINS.</p>
-          <p>After the free month, Premium renews at $4.99 a month unless you cancel in your Apple ID subscriptions at least 24 hours before it renews.</p>
-          <p>It's for new subscribers, and the last day to redeem is January 31, 2027.</p>
-          <p>Redeem it on the iPhone that will use Pause. Premium goes with the Apple ID that redeems the code.</p>
-          <p>The Download Pause button opens the App Store with POPPINS already filled in. You can also type it in the App Store: tap your profile picture, then Redeem Gift Card or Code.</p>
-        </div>
-        <!-- OFFER:END -->
+        <div class="captions" id="captions" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap split">
-      <h2>Questions parents ask</h2>
-      <div class="faq">
-        <div><h3>Does my teen need an account?</h3><p>No. Pause has no accounts and no sign in. Purchases go through the Apple ID on the phone.</p></div>
-        <div><h3>What do you collect about my teen?</h3><p>The apps you pick never leave the device, and I never see a name or email unless someone sends me feedback. Pause does send me anonymous usage stats, like which puzzles get solved, and a recording of the first setup with all text, images and chosen apps hidden, so I can see where people get stuck. The free plan shows non-personalized ads from Google, which uses limited device data to run them. It's all in the <a href="/privacy/">privacy policy</a>.</p></div>
-        <div><h3>Can my teen turn Pause off?</h3><p>Yes. They can change the paused apps or remove Pause, and that's on purpose, it works best when it's their choice. For hard limits, iPhone's own parental controls can help.</p></div>
-        <div><h3>Does it block apps completely?</h3><p>No. After a short puzzle the app opens for up to 20 minutes, so they can still message friends and keep up. Premium also has Quick Scroll, which opens an app for 5 minutes without a puzzle, twice a day. You can turn it off in Settings. The goal is a moment to think first.</p></div>
-        <div><h3>What about Android?</h3><p>Not yet. Pause is iPhone only for now.</p></div>
+  <section class="beat" id="puzzles">
+    <h2>Twelve calming puzzles.</h2>
+    <p>A different kind of calm for every reach.</p>
+    <div class="tiles">
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/water-the-garden-dark.jpg"><img src="/assets/seasonal/pause2/water-the-garden-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Water the Garden</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/traffic-jam-dark.jpg"><img src="/assets/seasonal/pause2/traffic-jam-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Traffic Jam</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/memory-match-dark.jpg"><img src="/assets/seasonal/pause2/memory-match-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Memory Match</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/ball-sort-dark.jpg"><img src="/assets/seasonal/pause2/ball-sort-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Ball Sort</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/connect-the-colors-dark.jpg"><img src="/assets/seasonal/pause2/connect-the-colors-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Connect the Colors</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/maze-dark.jpg"><img src="/assets/seasonal/pause2/maze-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Maze</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/word-search-dark.jpg"><img src="/assets/seasonal/pause2/word-search-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Word Search</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/word-jumble-dark.jpg"><img src="/assets/seasonal/pause2/word-jumble-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Word Jumble</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/five-letters-dark.jpg"><img src="/assets/seasonal/pause2/five-letters-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Five Letters</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/sixdoku-dark.jpg"><img src="/assets/seasonal/pause2/sixdoku-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Sixdoku</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/sliding-tile-dark.jpg"><img src="/assets/seasonal/pause2/sliding-tile-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Sliding Tile</figcaption></figure>
+      <figure class="puzzle-tile"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/seasonal/pause2/connect-the-dots-dark.jpg"><img src="/assets/seasonal/pause2/connect-the-dots-light.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></picture><figcaption>Connect the Dots</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="beat">
+    <h2>It's their choice.</h2>
+    <p>Pause has no parent lock. Your teen picks the apps with you and can turn it off. If you want hard limits, <a href="https://support.apple.com/en-us/105121" target="_blank" rel="noopener">iPhone's parental controls</a> handle that.</p>
+  </section>
+
+  <section class="testimonials">
+    <div class="testi-head"><h2>People are scrolling less.</h2></div>
+    <div class="testi-grid">
+      <figure class="testi-card"><div class="stars" role="img" aria-label="5 stars">★★★★★</div><blockquote>It creates just enough friction to make me stop and think before mindlessly opening an app, without feeling restrictive or annoying.</blockquote><figcaption>HumbertoMV, App Store</figcaption></figure>
+      <figure class="testi-card"><div class="stars" role="img" aria-label="5 stars">★★★★★</div><blockquote>That tiny bit of friction is enough to make you stop and ask "do I actually want to scroll right now?" Half the time I just close my phone.</blockquote><figcaption>alexxxo, App Store</figcaption></figure>
+      <figure class="testi-card"><div class="stars" role="img" aria-label="5 stars">★★★★★</div><blockquote>The puzzles are fun and challenging, exactly what I need to really know whether I need to scroll or I was just bored.</blockquote><figcaption>Margeorie C., App Store</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="beat">
+    <h2>I built it for myself first.</h2>
+    <p>I'm Carlos, I'm a dad, and I used to spend 9 hours a day on my phone. Now it's about one.</p>
+  </section>
+
+  <section class="faq-block">
+    <div class="faq-head"><h2>Questions parents ask</h2></div>
+    <details class="faq-item">
+      <summary>Can my teen turn Pause off?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>Yes. They can change the paused apps or remove Pause, the same way you could on your own phone.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does it block apps completely?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>No. After a short puzzle the app opens for up to 20 minutes. Premium also has Quick Scroll, which opens an app for 5 minutes without a puzzle, twice a day. You can turn it off in Settings.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do we set it up?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>Download Pause on your teen's iPhone, allow Screen Time access and pick the apps together. If Ask to Buy is on in Family Sharing, you'll get the request on your phone.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What do you collect about my teen?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>There are no accounts, and setup never asks for a name, email or age. The apps you pick never leave the device. Pause does send me anonymous usage stats, like which puzzles get solved, and a recording of the first setup with all text, images and chosen apps hidden. The free plan shows non-personalized ads from Google, which uses limited device data to run them. It's all in the <a href="/privacy/">privacy policy</a>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What does it cost?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>The free plan pauses 1 app with 3 rotating puzzles, and it shows ads. Premium has every app and puzzle with no ads, for $4.99 a month or $49.99 a year.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there an Android version?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>Not yet. Pause is iPhone only for now.</p>
+    </details>
+  </section>
+
+  <section class="end">
+    <h2>Try it together.</h2>
+    <a class="appstore" href="/poppins/?from=parents&amp;pos=closing">Download Pause</a>
+    <!-- OFFER:START -->
+    <p class="small lead">1 month of Premium free with code POPPINS.</p>
+    <p class="small">For new subscribers, through January 31, 2027. Redeem it on the iPhone that will use Pause. It renews at $4.99 a month unless you cancel in your Apple ID subscriptions at least 24 hours before.</p>
+    <!-- OFFER:END -->
+    <p class="small">Pause is for iPhone, ages 13 and up. Ideas for your family? Send me a note in the app, from Settings, then Send Feedback.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-mark">Pause</div>
+      <div class="footer-links">
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy/">Privacy</a>
       </div>
+      <div class="footer-copy">© 2026 Pause. Made for scrolling on purpose.</div>
     </div>
-  </section>
+  </footer>
+</div>
 
-  <section class="closing band">
-    <div class="wrap">
-      <h2>Give the reach a moment</h2>
-      <a class="appstore" href="/poppins/?from=parents&amp;pos=closing">Download Pause</a>
-      <!-- OFFER:START --><p class="small">Code POPPINS: 1 month of Premium free. iPhone only.</p><!-- OFFER:END -->
-      <p class="note">Ideas for how Pause could work for your family? I'd love to hear them. Send me a note from Settings, then Send Feedback, in the Pause app.</p>
-    </div>
-  </section>
-</main>
+<script>
+  // The homepage's scroll story, with the 2.0 app recorded on an iPhone.
+  // Scrolling plays the garden puzzle frame by frame: pipes, water, flowers.
+  (function () {
+    var FRAMES = 26;
+    var story = document.getElementById('story');
+    var chapters = [].slice.call(document.querySelectorAll('.chapter'));
+    var scenes = [].slice.call(document.querySelectorAll('.scene'));
+    var col = document.querySelector('.phone-col'), sticky = document.querySelector('.phone-sticky');
+    var feed = document.getElementById('feedScroll');
+    var canvas = document.getElementById('garden'), ctx = canvas.getContext('2d');
+    var small = matchMedia('(max-width:900px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    var frames = [], wanted = 0, drawn = -1;
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-mark">Pause</div>
-    <div class="footer-links">
-      <a href="/roadmap.html">Roadmap</a>
-      <a href="/blog/">Blog</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/privacy/">Privacy</a>
-    </div>
-    <div class="footer-copy">© 2026 Pause. Made for scrolling on purpose.</div>
-  </div>
-</footer>
+    // On phones the chapter lines sit under the device as captions.
+    var captions = document.getElementById('captions');
+    chapters.slice(1).forEach(function (c) {
+      var d = document.createElement('div'), s = document.createElement('strong'), p = document.createElement('span');
+      s.textContent = c.querySelector('h2').textContent;
+      p.textContent = c.querySelector('p').textContent;
+      d.appendChild(s); d.appendChild(p); captions.appendChild(d);
+    });
+    var lines = [].slice.call(captions.children);
 
+    function draw() {
+      // Closest frame that has arrived, so a slow connection still moves.
+      for (var d = 0; d < FRAMES; d++) {
+        var pick = frames[wanted - d] && frames[wanted - d].ok ? wanted - d : frames[wanted + d] && frames[wanted + d].ok ? wanted + d : -1;
+        if (pick < 0) continue;
+        if (pick !== drawn) { ctx.drawImage(frames[pick], 0, 0, canvas.width, canvas.height); drawn = pick; }
+        return;
+      }
+    }
+    function load(i) {
+      if (frames[i]) return;
+      var im = frames[i] = new Image();
+      im.onload = function () { im.ok = true; draw(); };
+      im.src = '/assets/parents/story/g' + (i < 9 ? '0' : '') + (i + 1) + '.jpg';
+    }
+    // First, middle and last right away, then the rest once the page is in.
+    [0, 13, FRAMES - 1].forEach(load);
+    function loadAll() { if (!still.matches) for (var i = 0; i < FRAMES; i++) load(i); }
+    if (document.readyState === 'complete') loadAll(); else window.addEventListener('load', loadAll);
+
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function on(list, i) { list.forEach(function (el, n) { el.classList.toggle('on', n === i); }); }
+
+    function tick() {
+      var P;
+      if (small.matches) {
+        var top = parseFloat(getComputedStyle(sticky).top) || 0;
+        P = clamp((top - col.getBoundingClientRect().top) / Math.max(1, col.offsetHeight - sticky.offsetHeight));
+      } else {
+        P = clamp(-story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight));
+      }
+      var ch = Math.round(P * 3);
+      chapters.forEach(function (el, n) { el.classList.toggle('active', n === ch); });
+
+      // shield, garden, solved, unlocked, feed, shield again
+      on(scenes, P < .1 ? 0 : P < .52 ? 1 : P < .68 ? 2 : P < .73 ? 3 : P < .88 ? 4 : 5);
+      on(lines, P < .52 ? 0 : P < .88 ? 1 : 2);
+
+      var g = clamp((P - .12) / .36);
+      wanted = still.matches ? (g < .4 ? 0 : g < .9 ? 13 : FRAMES - 1) : Math.round(g * (FRAMES - 1));
+      draw();
+      if (feed) {
+        var shift = Math.max(0, feed.scrollHeight - (feed.parentElement.clientHeight - 70));
+        feed.style.transform = 'translateY(' + (still.matches ? 0 : -(clamp((P - .73) / .15) * shift)).toFixed(1) + 'px)';
+      }
+      document.body.classList.toggle('scrolled', scrollY > 40);
+    }
+    var raf;
+    function queue() { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    addEventListener('load', tick);
+    tick();
+  })();
+</script>
 <script>
   // Carry the visit's UTM values to /poppins, so a download tap still shows
   // where the parent came from. Nothing is stored.
