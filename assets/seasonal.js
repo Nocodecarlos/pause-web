@@ -7,6 +7,8 @@
 (function () {
   var month = new Date().getMonth(); // 0 = January
   var season = month === 9 ? 'halloween' : month === 10 ? 'thanksgiving' : month === 11 ? 'christmas' : 'pause2';
+  // A page can pin its look with <html data-season="pause2"> (e.g. /parents/).
+  season = document.documentElement.getAttribute('data-season') || season;
   var forced = false;
   try {
     var q = new URLSearchParams(location.search).get('season');

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pause: code POPPINS</title>
+<script>
+  // try-pause.com/poppins: counts the tap, then goes straight to the App Store.
+  // The one place to change where it goes. Copy the redemption URL from App
+  // Store Connect; after the offer ends, use the campaign link (ct=parents-page).
+  var DESTINATION = 'https://apps.apple.com/redeem?ctx=offercodes&id=6781665628&code=POPPINS';
+
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var ready = /^https:\/\/([a-z]+\.)?apps\.apple\.com\//.test(DESTINATION);
+    var bot = navigator.webdriver || /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(navigator.userAgent);
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var from = q.get('from') || '';
+
+    // One anonymous event. No cookies, no storage, no person profile, no
+    // location, and a new random id every time, so taps can be counted but never
+    // tied to anyone. $ip must stay '0.0.0.0': leave it out, empty or null and
+    // PostHog stores the visitor's full IP address. sendBeacon doesn't hold up the redirect.
+    if (!bot || q.get('test')) try {
+      var id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now();
+      navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/', new Blob([JSON.stringify({
+        api_key: 'phc_tPxxYTZecbw68N8ZTjLtTDJawHavVP7KWQDt2kSNSm7E',
+        event: 'poppins_redirect',
+        distinct_id: id,
+        properties: {
+          source: q.get('utm_source') || (from || (ref ? 'referral' : 'spoken')),
+          medium: q.get('utm_medium') || '',
+          from: from,
+          pos: q.get('pos') || '',
+          referrer: ref,
+          is_test: !!q.get('test') || /^(localhost|127\.)/.test(location.hostname),
+          $ip: '0.0.0.0',
+          $process_person_profile: false,
+          $geoip_disable: true
+        }
+      })], { type: 'text/plain' }));
+    } catch (e) {}
+
+    if (ready) location.replace(DESTINATION);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="1;url=https://apps.apple.com/redeem?ctx=offercodes&amp;id=6781665628&amp;code=POPPINS"></noscript>
+<style>
+  html{background:#FFFDFA;color-scheme:light dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.6 system-ui,sans-serif}
+  a{color:#2A66D9;padding:16px}
+  @media (prefers-color-scheme:dark){html{background:#0F141D} a{color:#82A8F6}}
+</style>
+</head>
+<body><a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6781665628&amp;code=POPPINS">Open Pause in the App Store</a></body>
+</html>
